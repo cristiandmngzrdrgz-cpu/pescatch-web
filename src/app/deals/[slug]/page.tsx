@@ -6,6 +6,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import dynamicImport from 'next/dynamic'
 import { buildAmazonUrl } from '@/lib/amazon-affiliate'
+import { getPriceVerdict } from '@/lib/price-verdict'
 import { ImageCarousel } from '@/components/deals/image-carousel'
 import { ShareButton } from '@/components/deals/share-button'
 import { generateProductSchema, generateItemPageSchema, generateBreadcrumbSchema, buildMetadata, BASE_URL, JsonLd } from '@/lib/seo/schemas'
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   )
 }
 import { Badge } from '@/components/ui/badge'
-import { BadgeCheck, Store, Truck, Package, BarChart3, Tag, ArrowRight, Star, Clock, Zap, Shield, RefreshCw } from 'lucide-react'
+import { BadgeCheck, Store, Truck, Package, BarChart3, Tag, ArrowRight, Star, Clock, Zap, Shield, RefreshCw, TrendingDown, TrendingUp } from 'lucide-react'
 import { Separator } from '@/components/ui/separator'
 import { DealCard } from '@/components/deals/deal-card'
 import { PriceComparison } from '@/components/deals/price-comparison'
@@ -97,6 +98,15 @@ export default async function DealDetailPage({
   const storeMeta = STORES.find(s => s.id === deal.store.id || s.name === deal.store.name)
   const storeLabel = storeMeta?.name || deal.store.name
   const { soon: expiringSoon, daysLeft } = isExpiringSoon(deal.expiresAt)
+  // Veredicto con nuestro histórico: la única pregunta real del usuario es si compra ahora.
+  const priceVerdict = getPriceVerdict(deal.priceHistory, deal.salePrice)
+  const verdictStyle = priceVerdict
+    ? priceVerdict.tone === 'good'
+      ? { color: '#26DE81', background: 'rgba(38,222,129,0.08)', border: '1px solid rgba(38,222,129,0.25)' }
+      : priceVerdict.tone === 'warn'
+        ? { color: '#FFB800', background: 'rgba(255,184,0,0.08)', border: '1px solid rgba(255,184,0,0.25)' }
+        : { color: '#8BA3C7', background: 'rgba(139,163,199,0.06)', border: '1px solid rgba(139,163,199,0.2)' }
+    : null
 
   const breadcrumbs = generateBreadcrumbSchema(
     [
@@ -441,6 +451,14 @@ export default async function DealDetailPage({
                 <div className="font-extrabold" style={{ color: '#FF4757' }}>{formatPrice(deal.priceHistory.length > 0 ? Math.max(...deal.priceHistory.map(p => p.price)) : deal.salePrice)}</div>
               </div>
             </div>
+            {priceVerdict && verdictStyle && (
+              <div className="mt-3 flex items-start gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold" style={verdictStyle}>
+                {priceVerdict.tone === 'warn'
+                  ? <TrendingUp className="h-4 w-4 shrink-0 mt-px" />
+                  : <TrendingDown className="h-4 w-4 shrink-0 mt-px" />}
+                <span>{priceVerdict.label}</span>
+              </div>
+            )}
           </section>
 
           {/* Additional Info */}
