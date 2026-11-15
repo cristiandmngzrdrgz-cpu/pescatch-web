@@ -345,6 +345,38 @@ export async function getFeaturedDeals(includeHidden = false): Promise<Deal[]> {
   return loadDeals(sql, includeHidden ? [] : (DISABLED_STORES as InValue[]))
 }
 
+/**
+ * Destacados de portada con relleno. La marca `featured` es manual y puede quedarse
+ * corta: hoy solo hay un deal destacado y está a 0 % de descuento, así que la portada
+ * anunciaba un producto sin rebaja. Si no hay suficientes destacados se completan con
+ * los de mejor descuento real (y, a igualdad, mayor ticket). Los marcados a mano
+ * siempre salen primero y en su orden.
+ */
+export async function getHomepageHighlights(limit = 4): Promise<Deal[]> {
+  const featured = await getFeaturedDeals()
+  if (featured.length >= limit) return featured.slice(0, limit)
+
+  const exclude = featured.map(d => d.slug)
+  const notIn = exclude.length > 0 ? ` AND slug NOT IN (${exclude.map(() => '?').join(',')})` : ''
+  const sql = `SELECT * FROM deals
+    WHERE COALESCE(featured, 0) = 0
+      AND status = 'published'
+      AND (expiresAt IS NULL OR expiresAt > datetime('now'))
+      AND COALESCE(salePrice, 0) > 0${storeFilterClause(false)}${notIn}
+    ORDER BY CASE WHEN COALESCE(discountPercent, 0) > 0 THEN 0 ELSE 1 END,
+             COALESCE(discountPercent, 0) DESC,
+             COALESCE(salePrice, 0) DESC
+    LIMIT ?`
+
+  const fill = await loadDeals(sql, [
+    ...DISABLED_STORES,
+    ...exclude,
+    limit - featured.length,
+  ] as InValue[])
+
+  return [...featured, ...fill]
+}
+
 export async function getDealCountsByCategory(): Promise<Record<string, number>> {
   const db = getDb()
   await seedDatabase()

@@ -1,11 +1,11 @@
-import { getFeaturedDeals, getDealCountsByCategory, getClickStats, getDealsPaginated } from '@/data/queries'
+import { getHomepageHighlights, getDealCountsByCategory, getDealsPaginated } from '@/data/queries'
 import { getPosts } from '@/data/blog-queries'
 import { ProductCard } from '@/components/deals/product-card'
 import { AdBanner } from '@/components/ads/AdBanner'
 import { groupDealsByProduct } from '@/lib/group-deals'
 import { formatPrice } from '@/lib/utils'
 import Image from 'next/image'
-import { Fish, ArrowRight, Clock, Zap, Star, Shield, BadgeCheck, Users, BookOpen, ChevronRight, Anchor, Wind, Target, Backpack, Shirt, Ship, Tag, ShoppingCart, TrendingUp } from 'lucide-react'
+import { Fish, ArrowRight, Clock, Zap, Star, Shield, BadgeCheck, BookOpen, ChevronRight, Anchor, Wind, Target, Backpack, Shirt, Ship, Tag, TrendingUp } from 'lucide-react'
 import Link from 'next/link'
 import { CATEGORIES } from '@/types'
 import type { BlogPost } from '@/types'
@@ -41,19 +41,16 @@ const categoryIcons: Record<string, React.ComponentType<{ className?: string }>>
 }
 
 export default async function HomePage() {
-  const [featured, latestResult, topDiscountsResult, posts, clickStats] = await Promise.all([
-    getFeaturedDeals(),
+  const [featured, latestResult, topDiscountsResult, posts] = await Promise.all([
+    getHomepageHighlights(4),
     getDealsPaginated({ sortBy: 'newest' }, 1, 20),
     getDealsPaginated({ sortBy: 'discount' }, 1, 12),
     getPosts(4),
-    getClickStats(),
   ])
   const latest = latestResult.items
   const topDiscounts = topDiscountsResult.items
   const totalDeals = latestResult.total
   const categoryDealCounts = new Map(Object.entries(await getDealCountsByCategory()))
-
-  const totalSavings = latest.reduce((sum, d) => sum + Math.max(0, d.originalPrice - d.salePrice), 0)
 
   const groupedFeatured = groupDealsByProduct(featured)
   const groupedLatest = groupDealsByProduct(latest).sort((a, b) => {
@@ -157,7 +154,7 @@ export default async function HomePage() {
                 {[
                   { icon: BookOpen, text: 'Guías de compra', sub: 'Comparativas y análisis detallados' },
                   { icon: Shield, text: 'Multi-tienda', sub: 'Amazon · AliExpress' },
-                  { icon: Users, text: `${totalDeals} ofertas`, sub: `Más de ${totalSavings.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })} ahorrados` },
+                  { icon: BadgeCheck, text: `${totalDeals} chollos activos`, sub: 'Precio contrastado con la ficha' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center"
@@ -192,38 +189,24 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Social Proof Bar — datos reales de click_tracking */}
+      {/* Trust bar — datos verificables, no métricas de vanidad */}
       <section className="py-4 bg-navy-hero border-b border-mc-border">
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10 text-sm">
-            {clickStats && (
-              <>
-                <div className="flex items-center gap-2 text-mc-text-secondary">
-                  <ShoppingCart className="h-4 w-4 text-mc-cyan" />
-                  <span className="font-semibold text-mc-text">{clickStats.purchasesThisWeek}</span>
-                  <span>clics esta semana</span>
-                </div>
-                <div className="w-px h-6 bg-mc-border" />
-                {clickStats.hoursSinceLastPurchase !== null && (
-                  <>
-                    <div className="flex items-center gap-2 text-mc-text-secondary">
-                      <Clock className="h-4 w-4 text-mc-amber" />
-                      <span>Último clic: hace <span className="font-semibold text-mc-text">{clickStats.hoursSinceLastPurchase}h</span></span>
-                    </div>
-                    <div className="w-px h-6 bg-mc-border" />
-                  </>
-                )}
-              </>
-            )}
             <div className="flex items-center gap-2 text-mc-text-secondary">
-              <TrendingUp className="h-4 w-4 text-mc-success" />
-              <span>{totalSavings.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })} ahorrados en total</span>
+              <Shield className="h-4 w-4 text-mc-cyan" />
+              <span>Precios contrastados con la ficha de la tienda</span>
             </div>
-            {clickStats ? (
-              <p className="text-[0.7rem] ml-auto text-mc-text-tertiary">Basado en clics de afiliados verificados</p>
-            ) : (
-              <p className="text-[0.7rem] ml-auto text-mc-text-tertiary">{totalDeals} chollos verificados</p>
-            )}
+            <div className="w-px h-6 bg-mc-border" />
+            <div className="flex items-center gap-2 text-mc-text-secondary">
+              <Tag className="h-4 w-4 text-mc-amber" />
+              <span>Sin tachados inflados: si no hay descuento real, lo decimos</span>
+            </div>
+            <div className="w-px h-6 bg-mc-border" />
+            <div className="flex items-center gap-2 text-mc-text-secondary">
+              <BadgeCheck className="h-4 w-4 text-mc-success" />
+              <span>{totalDeals} chollos activos</span>
+            </div>
           </div>
         </div>
       </section>
