@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { getDealBySlug, getRelatedDeals, getDealsByProduct } from '@/data/queries'
 import { getPostsByAsin } from '@/data/blog-queries'
 import { formatPrice, formatDate } from '@/lib/utils'
@@ -79,7 +79,16 @@ export default async function DealDetailPage({
   const { 'alert-cancelled': alertCancelled } = await searchParams
   const deal = await getDealBySlug(slug)
 
-  if (!deal) notFound()
+  if (!deal) {
+    // Ficha retirada (poda de catálogo o producto muerto): 308 a su categoría en vez
+    // de un 404 seco, para no tirar lo que ya estuviera indexado.
+    const unpublished = await getDealBySlug(slug, true)
+    if (unpublished) {
+      const cat = CATEGORIES.find(c => c.id === unpublished.category)
+      permanentRedirect(cat ? `/categories/${cat.slug}` : '/')
+    }
+    notFound()
+  }
 
   const related = await getRelatedDeals(deal)
   const storeDeals = deal.productId ? await getDealsByProduct(deal.productId) : []
