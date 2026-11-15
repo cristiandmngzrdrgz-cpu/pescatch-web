@@ -8,6 +8,16 @@ interface EnrichmentResult {
   cons: string[]
 }
 
+/**
+ * Enriquecimiento heurístico de respaldo (solo cuando la IA no está disponible).
+ *
+ * Regla de oro: aquí NUNCA se inventa nada. Antes este generador rellenaba pros y
+ * contras con plantilla ("Marca reconocida", "Garantía no especificada", "Accesorios
+ * no incluidos") y copiaba los primeros 300 caracteres de la descripción de Amazon en
+ * el campo `review`, lo que acabó publicando frases como "Destaca por Descatalogado
+ * por el fabricante" en fichas vivas. Una ficha sin análisis es mejor que una ficha
+ * con relleno falso: si no hay IA, solo se guardan specs y pros con evidencia textual.
+ */
 export function generateEnrichment(
   title: string,
   brand: string,
@@ -22,48 +32,22 @@ export function generateEnrichment(
     }
   }
 
-  const analysis = buildAnalysis(title, brand, description, technicalSpecs)
-  const pros = extractPros(features, technicalSpecs, brand)
-  const cons = extractCons(features, technicalSpecs)
-
-  return { technicalSpecs, review: analysis, pros, cons }
+  return {
+    technicalSpecs,
+    review: '',
+    pros: extractPros(features, technicalSpecs),
+    cons: [],
+  }
 }
 
-function buildAnalysis(
-  title: string,
-  brand: string,
-  description: string,
-  specs: Record<string, string>,
-): string {
-  const brandPart = brand ? ` de ${brand}` : ''
-  const parts: string[] = []
-
-  if (description) {
-    const cleanDesc = description.replace(/^[^a-zA-ZáéíóúÁÉÍÓÚ]*/, '').slice(0, 300)
-    if (cleanDesc) parts.push(cleanDesc)
-  }
-
-  const specEntries = Object.entries(specs).filter(([k]) => !k.toLowerCase().includes('ean'))
-  if (specEntries.length > 0) {
-    const specLine = specEntries.slice(0, 3).map(([k, v]) => `${k}: ${v}`).join(', ')
-    parts.push(`Destaca por ${specLine}.`)
-  }
-
-  if (parts.length === 0) {
-    parts.push(`${title}${brandPart}. Producto de pesca con buena relación calidad-precio.`)
-  }
-
-  return parts.join(' ')
-}
-
-function extractPros(features: string[], specs: Record<string, string>, brand: string): string[] {
+/**
+ * Solo pros que se puedan señalar con el dedo en la ficha del fabricante.
+ * Si el texto no lo dice, no hay pro. Marca, precio y "calidad" genérica no cuentan.
+ */
+function extractPros(features: string[], specs: Record<string, string>): string[] {
   const pros: string[] = []
   const lower = [...features, ...Object.values(specs)].join(' ').toLowerCase()
 
-  if (brand) pros.push(`Marca reconocida: ${brand}`)
-  if (lower.includes('calidad') || lower.includes('quality') || lower.includes('resist')) {
-    pros.push('Buena calidad de construcción')
-  }
   if (lower.includes('liger') || lower.includes('light') || lower.includes('ultralight')) {
     pros.push('Diseño ligero para largas jornadas')
   }
@@ -73,31 +57,14 @@ function extractPros(features: string[], specs: Record<string, string>, brand: s
   if (lower.includes('acer') || lower.includes('inox') || lower.includes('stainless') || lower.includes('corros')) {
     pros.push('Materiales resistentes a la corrosión')
   }
-
-  if (pros.length === 0) {
-    pros.push('Buena relación calidad-precio')
-    pros.push('Producto especializado para pesca')
+  if (lower.includes('sellad') || lower.includes('sealed') || lower.includes('ipx')) {
+    pros.push('Construcción sellada contra agua y polvo')
+  }
+  if (lower.includes('carbono') || lower.includes('carbon')) {
+    pros.push('Componentes de carbono')
   }
 
   return pros.slice(0, 4)
-}
-
-function extractCons(features: string[], specs: Record<string, string>): string[] {
-  const cons: string[] = []
-  const lower = [...features, ...Object.keys(specs), ...Object.values(specs)].join(' ').toLowerCase()
-
-  if (!lower.includes('garant') && !lower.includes('warranty')) {
-    cons.push('Garantía no especificada')
-  }
-  if (!lower.includes('accesorio') && !lower.includes('incluye') && !lower.includes('include')) {
-    cons.push('Accesorios no incluidos')
-  }
-
-  if (cons.length === 0) {
-    cons.push('Disponibilidad limitada')
-  }
-
-  return cons.slice(0, 3)
 }
 
 export interface EnrichedFields {
