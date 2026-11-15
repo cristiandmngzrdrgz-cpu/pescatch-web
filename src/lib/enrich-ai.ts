@@ -33,12 +33,15 @@ Respondes SIEMPRE en JSON válido con esta estructura exacta:
   "technicalSpecs": {"Spec1": "valor", "Spec2": "valor"}
 }
 
-Reglas:
-- NO inventes specs que no estén en los datos proporcionados
-- Si no hay información suficiente, sé honesto en la review
-- Los pros/cons deben ser específicos del producto, no genéricos
-- technicalSpecs: extrae y estructura las specs más relevantes del producto
-- Todo en español`
+Reglas duras (incumplirlas invalida la respuesta):
+- NO inventes specs que no estén en los datos proporcionados.
+- Los contras son limitaciones DEL PRODUCTO (peso, tamaño, capacidad, tipo de freno, público al que no sirve), nunca quejas sobre la ficha. Prohibido escribirlos como "no se especifica", "falta información", "precio no indicado", "no se indican datos técnicos" o similares.
+- No afirmes que el producto está descatalogado, agotado, sin garantía o sin repuestos salvo que el texto de origen lo diga con esas palabras.
+- No uses "buena reputación", "marca reconocida", "alta valoración de usuarios" o "5 estrellas" como argumento: si lo mencionas, que sea un dato secundario dentro de una frase con información concreta.
+- Cada pro y cada contra debe apoyarse en un dato del texto (medida, material, peso, capacidad, relación de engranajes, tipo de freno, uso previsto).
+- Si los datos no dan para 2 contras reales, devuelve 1 y una review más corta. Es mejor quedarse corto que rellenar.
+- technicalSpecs: extrae y estructura las specs más relevantes del producto.
+- Todo en español.`
 
 function buildUserPrompt(input: EnrichmentInput): string {
   const parts: string[] = []
