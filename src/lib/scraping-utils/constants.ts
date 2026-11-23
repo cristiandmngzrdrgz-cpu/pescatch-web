@@ -34,6 +34,9 @@ export const NON_FISHING_WORDS = [
   'escarificador', 'biotrituradora', '18v one+', 'one+',
   // Recambios de desbrozadora Ryobi (RLT4xxx) que se cuelan como "carrete".
   'rlt4',
+  // Herramientas Ryobi que entran por la keyword de marca (caso real del 23-nov:
+  // destornillador USB, cepillo para coche y maletín de brocas como "chollos").
+  'destornillador', 'herrammienta', 'brocas', 'cepillo para coche', 'llaves de vaso',
 ]
 
 export const POPULAR_BRANDS = [

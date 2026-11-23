@@ -64,6 +64,11 @@ const MANUAL_REJECT: Record<string, string> = {
   'https://www.amazon.es/dp/B09DGQYYDJ': 'variante de familia Mitchell MX1 ya publicada',
   'https://www.amazon.es/dp/B08SNN6NCW': 'variante de familia Mitchell MX1 ya publicada',
   'https://www.amazon.es/dp/B00P0WX73U': 'variante de familia Abu Cardinal ya publicada',
+  // Herramientas Ryobi sin término que las delate en el título (23-nov) y
+  // accesorio suelto (cuchillo de filetear) que no es un chollo de pesca.
+  'https://www.amazon.es/dp/B07F44R4R6': 'off-topic (pistola de jardín Ryobi)',
+  'https://www.amazon.es/dp/B0B9XRSH1X': 'off-topic (herramienta de corte Ryobi)',
+  'https://www.amazon.es/dp/B001B99YCY': 'accesorio suelto (cuchillo)',
 }
 
 function isKnockoff(r: Row): boolean {
