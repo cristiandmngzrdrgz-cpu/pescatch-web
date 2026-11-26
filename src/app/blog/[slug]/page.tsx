@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { getPostBySlug } from '@/data/blog-queries'
 import Image from 'next/image'
 import Link from 'next/link'
+import { BlogCtaTracker } from '@/components/blog/blog-cta-tracker'
 import type { Metadata } from 'next'
 import {
   extractProducts,
@@ -237,6 +238,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
           {/* Article */}
           <div className="text-base leading-relaxed mb-10" style={{ color: '#8BA3C7' }}>
+            <BlogCtaTracker />
             <div dangerouslySetInnerHTML={{ __html: mdToHtml(clean, products.map((p) => ({ ...p, slug: hasDeal(p.slug) ? p.slug : undefined }))) }} />
           </div>
 
