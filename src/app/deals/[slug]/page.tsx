@@ -327,9 +327,11 @@ export default async function DealDetailPage({
               <span className="text-4xl font-extrabold tracking-tight" style={{ color: '#FFB800', textShadow: '0 0 15px rgba(255,184,0,0.15)' }}>
                 {formatPrice(deal.salePrice)}
               </span>
-              <span className="text-xl line-through" style={{ color: '#4A6080' }}>
-                {formatPrice(deal.originalPrice)}
-              </span>
+              {deal.originalPrice > deal.salePrice && (
+                <span className="text-xl line-through" style={{ color: '#4A6080' }}>
+                  {formatPrice(deal.originalPrice)}
+                </span>
+              )}
               {deal.discountPercent > 0 && (
               <span className="ml-auto inline-flex items-center font-extrabold text-sm px-3 py-1.5 rounded-full"
                 style={{ background: 'rgba(255,184,0,0.12)', color: '#FFB800', border: '1px solid rgba(255,184,0,0.2)' }}>
