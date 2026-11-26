@@ -210,78 +210,84 @@ export default async function DealDetailPage({
           />
 
           {/* Analysis + Specs */}
-          <div className="mt-10 space-y-8">
-            <section>
-              <h2 className="text-xl font-bold mb-4 flex items-center gap-2" style={{ color: '#E8F0FE' }}>
-                <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'rgba(0,212,255,0.1)', boxShadow: '0 0 10px rgba(0,212,255,0.1)' }}>
-                  <Tag className="h-4 w-4" style={{ color: '#00D4FF' }} />
-                </div>
-                Análisis
-              </h2>
-              <p style={{ color: '#8BA3C7', lineHeight: '1.75', fontSize: '1.05rem' }}>{deal.review}</p>
-            </section>
+          {(deal.review?.trim() || Object.keys(deal.technicalSpecs).length > 0 || deal.pros.length > 0 || deal.cons.length > 0) && (
+            <div className="mt-10 space-y-8">
+              {deal.review?.trim() && (
+                <section>
+                  <h2 className="text-xl font-bold mb-4 flex items-center gap-2" style={{ color: '#E8F0FE' }}>
+                    <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'rgba(0,212,255,0.1)', boxShadow: '0 0 10px rgba(0,212,255,0.1)' }}>
+                      <Tag className="h-4 w-4" style={{ color: '#00D4FF' }} />
+                    </div>
+                    Análisis
+                  </h2>
+                  <p style={{ color: '#8BA3C7', lineHeight: '1.75', fontSize: '1.05rem' }}>{deal.review}</p>
+                </section>
+              )}
 
-            <section>
-              <h2 className="text-xl font-bold mb-4 flex items-center gap-2" style={{ color: '#E8F0FE' }}>
-                <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'rgba(0,212,255,0.1)', boxShadow: '0 0 10px rgba(0,212,255,0.1)' }}>
-                  <BarChart3 className="h-4 w-4" style={{ color: '#00D4FF' }} />
-                </div>
-                Características técnicas
-              </h2>
-              <div className="grid grid-cols-2 gap-2">
-                {Object.entries(deal.technicalSpecs).map(([key, value]) => (
-                  <div key={key} className="flex justify-between px-4 py-3 rounded-xl text-sm transition-all duration-200 hover:border-[#00D4FF]/40"
-                    style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-                    <span style={{ color: '#4A6080' }}>{key}</span>
-                    <span className="font-semibold" style={{ color: '#00D4FF' }}>{value}</span>
+              {Object.keys(deal.technicalSpecs).length > 0 && (
+                <section>
+                  <h2 className="text-xl font-bold mb-4 flex items-center gap-2" style={{ color: '#E8F0FE' }}>
+                    <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'rgba(0,212,255,0.1)', boxShadow: '0 0 10px rgba(0,212,255,0.1)' }}>
+                      <BarChart3 className="h-4 w-4" style={{ color: '#00D4FF' }} />
+                    </div>
+                    Características técnicas
+                  </h2>
+                  <div className="grid grid-cols-2 gap-2">
+                    {Object.entries(deal.technicalSpecs).map(([key, value]) => (
+                      <div key={key} className="flex justify-between px-4 py-3 rounded-xl text-sm transition-all duration-200 hover:border-[#00D4FF]/40"
+                        style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
+                        <span style={{ color: '#4A6080' }}>{key}</span>
+                        <span className="font-semibold" style={{ color: '#00D4FF' }}>{value}</span>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </section>
+                </section>
+              )}
 
-            {(deal.pros.length > 0 || deal.cons.length > 0) && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {deal.pros.length > 0 && (
-                  <div className="rounded-2xl p-5 transition-all duration-200 hover:shadow-[0_0_20px_rgba(38,222,129,0.1)]"
-                    style={{ background: 'rgba(38,222,129,0.05)', border: '1px solid rgba(38,222,129,0.15)' }}>
-                    <h3 className="text-sm font-bold mb-3 flex items-center gap-2" style={{ color: '#26DE81' }}>
-                      <div className="w-6 h-6 rounded-full flex items-center justify-center" style={{ background: 'rgba(38,222,129,0.2)' }}>
-                        <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5l2 2 4-4" stroke="#26DE81" strokeWidth="1.5" fill="none" strokeLinecap="round" /></svg>
-                      </div>
-                      Pros
-                    </h3>
-                    <ul className="space-y-2">
-                      {deal.pros.map((p, i) => (
-                        <li key={i} className="text-sm flex items-start gap-2" style={{ color: '#8BA3C7' }}>
-                          <span className="font-bold mt-0.5" style={{ color: '#26DE81' }}>+</span>
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                {deal.cons.length > 0 && (
-                  <div className="rounded-2xl p-5 transition-all duration-200 hover:shadow-[0_0_20px_rgba(255,71,87,0.1)]"
-                    style={{ background: 'rgba(255,71,87,0.05)', border: '1px solid rgba(255,71,87,0.15)' }}>
-                    <h3 className="text-sm font-bold mb-3 flex items-center gap-2" style={{ color: '#FF4757' }}>
-                      <div className="w-6 h-6 rounded-full flex items-center justify-center" style={{ background: 'rgba(255,71,87,0.2)' }}>
-                        <svg width="10" height="10" viewBox="0 0 10 10"><path d="M3 3l4 4M7 3l-4 4" stroke="#FF4757" strokeWidth="1.5" fill="none" strokeLinecap="round" /></svg>
-                      </div>
-                      Contras
-                    </h3>
-                    <ul className="space-y-2">
-                      {deal.cons.map((c, i) => (
-                        <li key={i} className="text-sm flex items-start gap-2" style={{ color: '#8BA3C7' }}>
-                          <span className="font-bold mt-0.5" style={{ color: '#FF4757' }}>−</span>
-                          {c}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
+              {(deal.pros.length > 0 || deal.cons.length > 0) && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {deal.pros.length > 0 && (
+                    <div className="rounded-2xl p-5 transition-all duration-200 hover:shadow-[0_0_20px_rgba(38,222,129,0.1)]"
+                      style={{ background: 'rgba(38,222,129,0.05)', border: '1px solid rgba(38,222,129,0.15)' }}>
+                      <h3 className="text-sm font-bold mb-3 flex items-center gap-2" style={{ color: '#26DE81' }}>
+                        <div className="w-6 h-6 rounded-full flex items-center justify-center" style={{ background: 'rgba(38,222,129,0.2)' }}>
+                          <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5l2 2 4-4" stroke="#26DE81" strokeWidth="1.5" fill="none" strokeLinecap="round" /></svg>
+                        </div>
+                        Pros
+                      </h3>
+                      <ul className="space-y-2">
+                        {deal.pros.map((p, i) => (
+                          <li key={i} className="text-sm flex items-start gap-2" style={{ color: '#8BA3C7' }}>
+                            <span className="font-bold mt-0.5" style={{ color: '#26DE81' }}>+</span>
+                            {p}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {deal.cons.length > 0 && (
+                    <div className="rounded-2xl p-5 transition-all duration-200 hover:shadow-[0_0_20px_rgba(255,71,87,0.1)]"
+                      style={{ background: 'rgba(255,71,87,0.05)', border: '1px solid rgba(255,71,87,0.15)' }}>
+                      <h3 className="text-sm font-bold mb-3 flex items-center gap-2" style={{ color: '#FF4757' }}>
+                        <div className="w-6 h-6 rounded-full flex items-center justify-center" style={{ background: 'rgba(255,71,87,0.2)' }}>
+                          <svg width="10" height="10" viewBox="0 0 10 10"><path d="M3 3l4 4M7 3l-4 4" stroke="#FF4757" strokeWidth="1.5" fill="none" strokeLinecap="round" /></svg>
+                        </div>
+                        Contras
+                      </h3>
+                      <ul className="space-y-2">
+                        {deal.cons.map((c, i) => (
+                          <li key={i} className="text-sm flex items-start gap-2" style={{ color: '#8BA3C7' }}>
+                            <span className="font-bold mt-0.5" style={{ color: '#FF4757' }}>−</span>
+                            {c}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
 
           <CommentsSection dealId={deal.id} />
         </div>
