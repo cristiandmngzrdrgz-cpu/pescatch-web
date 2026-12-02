@@ -37,6 +37,8 @@ export const NON_FISHING_WORDS = [
   // Herramientas Ryobi que entran por la keyword de marca (caso real del 23-nov:
   // destornillador USB, cepillo para coche y maletín de brocas como "chollos").
   'destornillador', 'herrammienta', 'brocas', 'cepillo para coche', 'llaves de vaso',
+  // Router de corte Ryobi que entró el 2-dic por la keyword de marca.
+  'router de corte', 'router inalámbrico', 'router inalambrico',
 ]
 
 export const POPULAR_BRANDS = [

@@ -17,6 +17,10 @@ describe('filtro off-topic del discover', () => {
     expect(
       isFishingProduct('Robot cortacésped 800 m² con app', 'ryobi pesca'),
     ).toBe(false)
+
+    expect(
+      isFishingProduct('RYOBI RTR18-0 18V Router de corte inalámbrico', 'ryobi'),
+    ).toBe(false)
   })
 
   it('no bloquea material de pesca real', () => {
