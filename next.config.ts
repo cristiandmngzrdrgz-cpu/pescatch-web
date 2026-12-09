@@ -30,6 +30,13 @@ const nextConfig: NextConfig = {
         destination: '/deals/shimano-sienna-fg-4000---carrete-spinning',
         permanent: true,
       },
+      {
+        // Ficha duplicada del vadeador Shakespeare (ASIN B00FZ08FW0) creada en agosto.
+        // La ficha buena es la de ropa (B00FZ08FUM); la vieja queda despublicada con 308.
+        source: '/deals/shakespeare',
+        destination: '/deals/shakespeare-sigma-vadeador-de-pesca-con-botas',
+        permanent: true,
+      },
     ]
   },
   async headers() {
