@@ -5,6 +5,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-marea-display);
+  --font-sans: var(--font-marea-sans);
 
   /* === PesCatch / Mission Control Color System === */
   --color-navy-950: #0A1326;
@@ -62,6 +64,19 @@
   --radius-xl: 1rem;
   --radius-2xl: 1.5rem;
   --radius-full: 9999px;
+
+  /* === Marea palette === */
+  --color-marea-bone: #F4F1E9;
+  --color-marea-paper: #FFFFFF;
+  --color-marea-ink: #0B1A30;
+  --color-marea-muted: #5B6B7C;
+  --color-marea-border: #E3DED2;
+  --color-marea-navy: #0F1B2D;
+  --color-marea-navy-soft: #16233A;
+  --color-marea-discount: #D9480F;
+  --color-marea-action: #0E7490;
+  --color-marea-success: #15803D;
+  --color-marea-img-bg: #F7F4ED;
 }
 
 :root {

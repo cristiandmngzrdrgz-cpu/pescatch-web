@@ -79,7 +79,7 @@ export default async function HomePage() {
     <div>
       {/* HERO */}
       <section className="relative overflow-hidden min-h-[85vh] lg:min-h-[90vh] flex items-center">
-          <div className="absolute inset-0 bg-navy-hero">
+          <div className="absolute inset-0 bg-marea-navy">
             <Image
               src="/images/hero-bg.jpg"
               alt="Pesca deportiva"
@@ -99,17 +99,17 @@ export default async function HomePage() {
             {/* Left: Text */}
             <div className="max-w-xl">
               <div className="flex flex-wrap gap-2 mb-6">
-                <div className="inline-flex items-center gap-2 text-sm rounded-full px-4 py-1.5 bg-mc-cyan/15 border border-mc-cyan/30 text-mc-cyan">
+                <div className="inline-flex items-center gap-2 text-sm rounded-full px-4 py-1.5 color-marea-action bg-opacity-15 border border-marea-action/30 text-marea-action">
                   <BookOpen className="h-4 w-4" />
                   <span className="font-semibold">Guías y análisis</span>
                 </div>
-                <div className="inline-flex items-center gap-2 text-sm rounded-full px-4 py-1.5 bg-mc-amber/12 border border-mc-amber/30 text-mc-amber">
+                <div className="inline-flex items-center gap-2 text-sm rounded-full px-4 py-1.5 bg-marea-discount/15 border border-marea-discount/30 text-marea-discount">
                   <BadgeCheck className="h-4 w-4" />
                   <span className="font-semibold">+{totalDeals} ofertas</span>
             </div>
           </div>
 
-              <h1 className="text-[2.5rem] sm:text-[3.5rem] lg:text-[4rem] font-extrabold leading-[1.05] tracking-tight mb-5 text-mc-text [text-shadow:0_2px_20px_rgba(0,0,0,0.3)]">
+              <h1 className="text-[2.5rem] sm:text-[3.5rem] lg:text-[4rem] font-extrabold leading-[1.05] tracking-tight mb-5 text-marea-ink [text-shadow:0_2px_20px_rgba(0,0,0,0.3)]">
                 <span style={{
                   background: 'linear-gradient(135deg, #00D4FF, #5EEAD4 100%)',
                   WebkitBackgroundClip: 'text',
@@ -121,7 +121,7 @@ export default async function HomePage() {
                 <br />y los Mejores Chollos
               </h1>
 
-              <p className="text-lg sm:text-xl leading-relaxed mb-8 max-w-lg text-slate-light">
+              <p className="text-lg sm:text-xl leading-relaxed mb-8 max-w-lg text-marea-muted">
                 Analizamos y comparamos el material de pesca para que aciertes en cada compra. <strong className="text-mc-text">Guías honestas, chollos verificados</strong> en Amazon y AliExpress.
               </p>
 
@@ -190,20 +190,20 @@ export default async function HomePage() {
       </section>
 
       {/* Trust bar — datos verificables, no métricas de vanidad */}
-      <section className="py-4 bg-navy-hero border-b border-mc-border">
+      <section className="py-4 bg-navy-hero border-b border-marea-border">
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10 text-sm">
-            <div className="flex items-center gap-2 text-mc-text-secondary">
-              <Shield className="h-4 w-4 text-mc-cyan" />
+            <div className="flex items-center gap-2 text-marea-muted">
+              <Shield className="h-4 w-4 text-marea-action" />
               <span>Precios contrastados con la ficha de la tienda</span>
             </div>
-            <div className="w-px h-6 bg-mc-border" />
-            <div className="flex items-center gap-2 text-mc-text-secondary">
+            <div className="w-px h-6 bg-marea-border" />
+            <div className="flex items-center gap-2 text-marea-muted">
               <Tag className="h-4 w-4 text-mc-amber" />
               <span>Sin tachados inflados: si no hay descuento real, lo decimos</span>
             </div>
-            <div className="w-px h-6 bg-mc-border" />
-            <div className="flex items-center gap-2 text-mc-text-secondary">
+            <div className="w-px h-6 bg-marea-border" />
+            <div className="flex items-center gap-2 text-marea-muted">
               <BadgeCheck className="h-4 w-4 text-mc-success" />
               <span>{totalDeals} chollos activos</span>
             </div>
