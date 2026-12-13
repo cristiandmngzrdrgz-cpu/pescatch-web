@@ -265,6 +265,26 @@ describe('blog queries extras', () => {
     expect(found.length).toBeGreaterThanOrEqual(1)
   })
 
+  it('getGuidePostsForCategory devuelve guías de la categoría sin traer content', async () => {
+    const { getGuidePostsForCategory } = await import('@/data/blog-queries')
+    const guides = await getGuidePostsForCategory('carretes', 3)
+
+    expect(guides.length).toBeGreaterThan(0)
+    expect(guides.length).toBeLessThanOrEqual(3)
+    // Se pide sin `content` para no arrastrar el markdown completo en cada ficha.
+    for (const guide of guides) expect(guide.content).toBe('')
+    // La primera debe ser de la categoría del deal antes que una guía general.
+    expect(['Carretes', 'carretes']).toContain(guides[0].category)
+  })
+
+  it('getGuidePostsForCategory con categoría desconocida cae en guías generales', async () => {
+    const { getGuidePostsForCategory } = await import('@/data/blog-queries')
+    const guides = await getGuidePostsForCategory('inexistente', 2)
+
+    expect(guides.length).toBeLessThanOrEqual(2)
+    for (const guide of guides) expect(['Guías', 'Guias']).toContain(guide.category)
+  })
+
   it('updatePost with only content keeps other fields intact (regression 18/19)', async () => {
     const { createPost, updatePost, deletePost } = await import('@/data/blog-queries')
     const post = await createPost({

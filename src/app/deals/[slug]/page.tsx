@@ -1,6 +1,6 @@
 import { notFound, permanentRedirect } from 'next/navigation'
 import { getDealBySlug, getRelatedDeals, getDealsByProduct } from '@/data/queries'
-import { getPostsByAsin } from '@/data/blog-queries'
+import { getPostsByAsin, getGuidePostsForCategory } from '@/data/blog-queries'
 import { formatPrice, formatDate } from '@/lib/utils'
 import type { Metadata } from 'next'
 import Image from 'next/image'
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const deal = await getDealBySlug(slug)
   if (!deal) return {}
-  const title = deal.metaTitle || `${deal.title} — ${formatPrice(deal.salePrice)} | PesCatch`
+  const title = deal.metaTitle || `${deal.title} — ${formatPrice(deal.salePrice)}`
   const description = deal.metaDescription || deal.description?.slice(0, 160) || `Oferta en ${deal.title} — ${deal.store?.name ?? ''} — ${formatPrice(deal.salePrice)}`
   const canonicalUrl = deal.canonicalUrl || `${BASE_URL}/deals/${slug}`
   
@@ -93,7 +93,10 @@ export default async function DealDetailPage({
 
   const related = await getRelatedDeals(deal)
   const storeDeals = deal.productId ? await getDealsByProduct(deal.productId) : []
-  const blogPosts = deal.asin ? await getPostsByAsin(deal.asin) : []
+  const asinPosts = deal.asin ? await getPostsByAsin(deal.asin) : []
+  // Sin coincidencia por ASIN (AliExpress no tiene) la ficha enlaza a las guías de su
+  // categoría: toda ficha lleva al menos un enlace interno al blog.
+  const blogPosts = asinPosts.length > 0 ? asinPosts : await getGuidePostsForCategory(deal.category)
   const category = CATEGORIES.find(c => c.id === deal.category)
   const storeMeta = STORES.find(s => s.id === deal.store.id || s.name === deal.store.name)
   const storeLabel = storeMeta?.name || deal.store.name

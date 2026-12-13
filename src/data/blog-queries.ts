@@ -98,6 +98,44 @@ export async function getPostsByAsin(asin: string, limit = 3): Promise<BlogPost[
   return result.rows.map(r => mapRowToPost(r as Record<string, unknown>))
 }
 
+/** Nombres de categoría de post que corresponden a cada categoría de la tienda. */
+const CATEGORY_ALIASES: Record<string, string[]> = {
+  carretes: ['Carretes', 'carretes'],
+  canas: ['Cañas', 'Canas', 'cañas'],
+  senuelos: ['Señuelos', 'senuelos'],
+  accesorios: ['Accesorios', 'accesorios'],
+  ropa: ['Ropa', 'ropa'],
+  nautica: ['Náutica', 'Nautica', 'nautica'],
+}
+const GUIDE_CATEGORIES = ['Guías', 'Guias']
+
+/**
+ * Guías para enlazar desde una ficha cuando el producto no aparece en ningún post.
+ * Devuelve primero las de su categoría y completa con guías generales. Selecciona
+ * columnas sueltas (sin `content`) para no traerse 50 KB de markdown por visita.
+ */
+export async function getGuidePostsForCategory(category: string, limit = 3): Promise<BlogPost[]> {
+  if (limit <= 0) return []
+  const own = CATEGORY_ALIASES[category] ?? []
+  const all = [...own, ...GUIDE_CATEGORIES]
+  const placeholders = all.map(() => '?').join(', ')
+  const ownPlaceholders = own.length > 0 ? own.map(() => '?').join(', ') : "''"
+
+  const db = getDb()
+  await seedDatabase()
+  const result = await db.execute({
+    sql: `SELECT id, title, slug, excerpt, featuredImage, author, category, tags, relatedAsins,
+                 status, hidden, publishedAt, createdAt, updatedAt, metaTitle, metaDescription,
+                 canonicalUrl, focusKeyword, '' AS content
+          FROM posts
+          WHERE status = 'published' AND hidden = 0 AND category IN (${placeholders})
+          ORDER BY CASE WHEN category IN (${ownPlaceholders}) THEN 0 ELSE 1 END, publishedAt DESC
+          LIMIT ?`,
+    args: [...all, ...own, limit] as InValue[],
+  })
+  return result.rows.map(r => mapRowToPost(r as Record<string, unknown>))
+}
+
 export async function createPost(data: Record<string, unknown>): Promise<BlogPost> {
   const db = getDb()
   await seedDatabase()

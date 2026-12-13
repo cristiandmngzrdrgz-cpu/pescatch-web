@@ -24,7 +24,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   try {
     const post = await getPostBySlug(slug)
     if (!post) return {}
-    const title = post.metaTitle || `${post.title} | PesCatch Blog`
+    // El layout ya añade " | PesCatch": si el metaTitle guardado lo repite, se quita
+    // para no acabar con "… | PesCatch | PesCatch" en el <title>.
+    const title = (post.metaTitle || post.title).replace(/\s*\|\s*PesCatch(?:\s+Blog)?\s*$/i, '').trim()
     const description = post.metaDescription || post.excerpt
     const canonicalUrl = post.canonicalUrl || `${BASE_URL}/blog/${slug}`
     
