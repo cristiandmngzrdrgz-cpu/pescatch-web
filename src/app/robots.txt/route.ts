@@ -6,6 +6,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /api/
+Disallow: /lab
 
 Sitemap: https://www.pescatch.es/sitemap.xml
 Sitemap: https://www.pescatch.es/rss.xml
