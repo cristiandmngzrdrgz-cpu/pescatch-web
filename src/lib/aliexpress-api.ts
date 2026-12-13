@@ -123,7 +123,10 @@ function mapProduct(input: Record<string, unknown>): AliExpressProductInfo {
   // OJO: `original_price` viene en CNY (original_price_currency) — el precio original
   // comparable en EUR es `target_original_price`. Usar el de CNY inflaba descuentos ~90%.
   const original = toNumber(input.target_original_price)
-  const rating = toNumber(input.evaluate_rate)
+  // OJO: `evaluate_rate` es el % de valoraciones positivas (0-100), no estrellas.
+  // Se normaliza aquí para que todo el pipeline (discover, candidatos, deals) use 0-5.
+  const rawRating = toNumber(input.evaluate_rate)
+  const rating = rawRating === null ? null : rawRating > 5 ? Math.round((rawRating / 20) * 10) / 10 : rawRating
   // OJO: la API devuelve el volumen de pedidos en `lastest_volume` (errata oficial de AE).
   const orders = toNumber(input.lastest_volume) ?? toNumber(input.orders) ?? toNumber(input.pefer_rate)
 
