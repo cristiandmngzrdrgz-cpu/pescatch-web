@@ -99,14 +99,20 @@ function Chip({ label, href }: { label: string; href: string }) {
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full transition-colors hover:opacity-80"
-      style={{ background: 'rgba(0,212,255,0.12)', border: '1px solid rgba(0,212,255,0.25)', color: '#6AE8FF' }}
+      className="inline-flex items-center gap-1.5 rounded-full border border-marea-action/25 bg-marea-action/10 px-3 py-1.5 text-xs font-medium text-marea-action transition-colors hover:bg-marea-action/15"
     >
       {label}
-      <X className="h-3 w-3" style={{ color: '#6AE8FF' }} />
+      <X className="h-3 w-3" />
     </Link>
   )
 }
+
+const pillClass = (active: boolean) =>
+  `rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 ${
+    active
+      ? 'bg-marea-action text-white'
+      : 'border border-marea-border bg-marea-paper text-marea-muted hover:border-marea-action/50 hover:text-marea-action'
+  }`
 
 export default async function SearchPage({
   searchParams,
@@ -169,18 +175,18 @@ export default async function SearchPage({
     <>
       <JsonLd data={[searchSchema, breadcrumbs]} />
     <div className="mx-auto max-w-7xl px-4 py-8">
-      <nav className="flex items-center gap-2 text-sm mb-6" style={{ color: '#4A6080' }}>
-        <Link href="/" className="hover:text-[#00D4FF] transition-colors">Inicio</Link>
-        <span style={{ color: '#1E3A5F' }}>/</span>
-        <span style={{ color: '#E8F0FE' }}>{query ? `Resultados para "${query}"` : 'Todos los chollos'}</span>
+      <nav className="mb-6 flex items-center gap-2 text-sm text-marea-muted" aria-label="Ruta de navegación">
+        <Link href="/" className="transition-colors hover:text-marea-action">Inicio</Link>
+        <span className="text-marea-border">/</span>
+        <span className="text-marea-ink">{query ? `Resultados para "${query}"` : 'Todos los chollos'}</span>
       </nav>
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+      <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight" style={{ color: '#E8F0FE' }}>
+          <h1 className="font-display text-3xl font-bold tracking-tight text-marea-ink">
             {query ? `Resultados para "${query}"` : 'Todos los chollos'}
           </h1>
-          <p className="text-sm mt-1" style={{ color: '#8BA3C7' }}>
+          <p className="mt-1 text-sm text-marea-muted">
             {total} chollo{total !== 1 ? 's' : ''} encontrado{total !== 1 ? 's' : ''}
             {totalPages > 1 && <span> · Página {page} de {totalPages}</span>}
           </p>
@@ -189,73 +195,61 @@ export default async function SearchPage({
 
       {/* Filter bar */}
       <FilterDrawer activeCount={[storeFilter, minDiscount, minPrice, maxPrice, categoryFilter].filter(Boolean).length}>
-        <div className="rounded-2xl p-5 mb-6 space-y-4" style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
+        <div className="mb-6 space-y-4 rounded-2xl border border-marea-border bg-marea-paper p-5">
 
         {/* Store filter row */}
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs font-semibold uppercase tracking-wider mr-1 flex-shrink-0" style={{ color: '#4A6080' }}>Tienda</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="mr-1 flex-shrink-0 text-xs font-semibold uppercase tracking-wider text-marea-muted">Tienda</span>
           {STORES.map((store) => {
             const active = storeFilter === store.id
             return (
               <Link
                 key={store.id}
                 href={buildUrl(currentParams, { store: active ? null : store.id })}
-                className="text-xs font-semibold px-3 py-1.5 rounded-full transition-all duration-200"
-                style={active
-                  ? { background: '#00D4FF', color: '#0B1120', boxShadow: '0 0 12px rgba(0,212,255,0.3)' }
-                  : { background: '#1A2535', border: '1px solid #1E3A5F', color: '#8BA3C7' }
-                }
+                className={pillClass(active)}
               >
                 {STORE_LABELS[store.id] || store.name}
               </Link>
             )
           })}
           {storeFilter && (
-            <Link href={buildUrl(currentParams, { store: null })} className="text-xs px-2 py-1.5" style={{ color: '#4A6080' }}>
-              <X className="h-3.5 w-3.5 inline" />
+            <Link href={buildUrl(currentParams, { store: null })} className="px-2 py-1.5 text-marea-muted hover:text-marea-action" aria-label="Quitar filtro de tienda">
+              <X className="inline h-3.5 w-3.5" />
             </Link>
           )}
         </div>
 
         {/* Discount + Sort row */}
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs font-semibold uppercase tracking-wider mr-1 flex-shrink-0" style={{ color: '#4A6080' }}>Dto.</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="mr-1 flex-shrink-0 text-xs font-semibold uppercase tracking-wider text-marea-muted">Dto.</span>
           {DISCOUNT_OPTIONS.map((opt) => {
             const active = minDiscount === opt.value
             return (
               <Link
                 key={opt.value}
                 href={buildUrl(currentParams, { minDiscount: active ? null : opt.value })}
-                className="text-xs font-semibold px-3 py-1.5 rounded-full transition-all duration-200"
-                style={active
-                  ? { background: '#00D4FF', color: '#0B1120', boxShadow: '0 0 12px rgba(0,212,255,0.3)' }
-                  : { background: '#1A2535', border: '1px solid #1E3A5F', color: '#8BA3C7' }
-                }
+                className={pillClass(active)}
               >
                 {opt.label}
               </Link>
             )
           })}
           {minDiscount && (
-            <Link href={buildUrl(currentParams, { minDiscount: null })} className="text-xs px-2 py-1.5" style={{ color: '#4A6080' }}>
-              <X className="h-3.5 w-3.5 inline" />
+            <Link href={buildUrl(currentParams, { minDiscount: null })} className="px-2 py-1.5 text-marea-muted hover:text-marea-action" aria-label="Quitar filtro de descuento">
+              <X className="inline h-3.5 w-3.5" />
             </Link>
           )}
 
-          <span className="w-px h-5 mx-2" style={{ background: '#1E3A5F' }} />
+          <span className="mx-2 h-5 w-px bg-marea-border" />
 
-          <span className="text-xs font-semibold uppercase tracking-wider mr-1 flex-shrink-0" style={{ color: '#4A6080' }}>Orden</span>
+          <span className="mr-1 flex-shrink-0 text-xs font-semibold uppercase tracking-wider text-marea-muted">Orden</span>
           {SORT_OPTIONS.map((opt) => {
             const active = sortBy === opt.value
             return (
               <Link
                 key={opt.value}
                 href={buildUrl(currentParams, { sortBy: opt.value })}
-                className="text-xs font-semibold px-3 py-1.5 rounded-full transition-all duration-200"
-                style={active
-                  ? { background: '#00D4FF', color: '#0B1120', boxShadow: '0 0 12px rgba(0,212,255,0.3)' }
-                  : { background: '#1A2535', border: '1px solid #1E3A5F', color: '#8BA3C7' }
-                }
+                className={pillClass(active)}
               >
                 {opt.label}
               </Link>
@@ -264,16 +258,16 @@ export default async function SearchPage({
         </div>
 
         {/* Price filter row */}
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs font-semibold uppercase tracking-wider mr-1 flex-shrink-0" style={{ color: '#4A6080' }}>Precio</span>
-          <Suspense fallback={<div className="w-full max-w-xs h-5" />}>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="mr-1 flex-shrink-0 text-xs font-semibold uppercase tracking-wider text-marea-muted">Precio</span>
+          <Suspense fallback={<div className="h-5 w-full max-w-xs" />}>
             <PriceRangeSlider min={0} max={500} step={5} />
           </Suspense>
         </div>
         </div>
       </FilterDrawer>
       {hasActiveFilters && (
-        <div className="flex items-center gap-2 flex-wrap mb-6">
+        <div className="mb-6 flex flex-wrap items-center gap-2">
           {query && <Chip label={`"${query}"`} href={buildUrl(currentParams, { q: null })} />}
           {categoryName && <Chip label={categoryName} href={buildUrl(currentParams, { category: null })} />}
           {storeName && <Chip label={storeName} href={buildUrl(currentParams, { store: null })} />}
@@ -301,28 +295,26 @@ export default async function SearchPage({
           </Suspense>
         </>
       ) : (
-        <div className="text-center py-20 rounded-2xl" style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-          <Search className="h-12 w-12 mx-auto mb-4" style={{ color: '#4A6080' }} />
-          <p className="text-lg mb-2" style={{ color: '#8BA3C7' }}>No se encontraron chollos</p>
-          <p className="text-sm mb-6 max-w-md mx-auto" style={{ color: '#4A6080' }}>
+        <div className="rounded-2xl border border-marea-border bg-marea-paper py-20 text-center">
+          <Search className="mx-auto mb-4 h-12 w-12 text-marea-muted/60" />
+          <p className="mb-2 text-lg text-marea-muted">No se encontraron chollos</p>
+          <p className="mx-auto mb-6 max-w-md text-sm text-marea-muted">
             {hasActiveFilters
               ? 'Ningún chollo coincide con los filtros seleccionados. Prueba a ajustar los criterios.'
               : 'No hay chollos disponibles actualmente. Vuelve pronto.'}
           </p>
           {hasActiveFilters && (
-            <Link href="/search" className="inline-flex items-center gap-2 font-semibold hover:underline text-sm transition-colors"
-              style={{ color: '#00D4FF' }}>
+            <Link href="/search" className="inline-flex items-center gap-2 text-sm font-semibold text-marea-action transition-colors hover:underline">
               Limpiar filtros &rarr;
             </Link>
           )}
 
-          <div className="mt-8 pt-8" style={{ borderTop: '1px solid #1E3A5F' }}>
-            <p className="text-sm mb-4" style={{ color: '#8BA3C7' }}>¿No encuentras lo que buscas?</p>
+          <div className="mt-8 border-t border-marea-border pt-8">
+            <p className="mb-4 text-sm text-marea-muted">¿No encuentras lo que buscas?</p>
             <div className="flex flex-wrap items-center justify-center gap-2">
               {CATEGORIES.slice(0, 4).map((cat) => (
                 <Link key={cat.id} href={`/search?category=${cat.slug}`}
-                  className="text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all duration-200 hover:border-[#00D4FF]/50 hover:text-[#00D4FF]"
-                  style={{ background: '#111827', border: '1px solid #1E3A5F', color: '#8BA3C7' }}>
+                  className="rounded-full border border-marea-border bg-marea-paper px-3.5 py-1.5 text-xs font-semibold text-marea-muted transition-all duration-200 hover:border-marea-action/50 hover:text-marea-action">
                   {cat.name}
                 </Link>
               ))}

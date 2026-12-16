@@ -87,17 +87,17 @@ export default async function BrandPage({
     <>
       <JsonLd data={[collectionSchema, breadcrumbs]} />
     <div className="mx-auto max-w-7xl px-4 py-8">
-      <nav className="flex items-center gap-2 text-sm mb-6" style={{ color: '#4A6080' }}>
-        <Link href="/" className="hover:text-[#00D4FF] transition-colors">Inicio</Link>
-        <span style={{ color: '#1E3A5F' }}>/</span>
-        <Link href="/marcas" className="hover:text-[#00D4FF] transition-colors">Marcas</Link>
-        <span style={{ color: '#1E3A5F' }}>/</span>
-        <span style={{ color: '#E8F0FE' }}>{brand}</span>
+      <nav className="mb-6 flex items-center gap-2 text-sm text-marea-muted" aria-label="Ruta de navegación">
+        <Link href="/" className="transition-colors hover:text-marea-action">Inicio</Link>
+        <span className="text-marea-border">/</span>
+        <Link href="/marcas" className="transition-colors hover:text-marea-action">Marcas</Link>
+        <span className="text-marea-border">/</span>
+        <span className="text-marea-ink">{brand}</span>
       </nav>
 
       <div className="mb-8">
-        <h1 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: '#E8F0FE' }}>{brand}</h1>
-        <p style={{ color: '#8BA3C7' }}>
+        <h1 className="mb-2 font-display text-3xl font-bold tracking-tight text-marea-ink">{brand}</h1>
+        <p className="text-marea-muted">
           {total} {total === 1 ? 'chollo disponible' : 'chollos disponibles'} de {brand}
           {match && <> &middot; Hasta -{match.maxDiscount}% &middot; Desde {match.minPrice.toFixed(0)}€</>}
           {totalPages > 1 && <span> &middot; Página {page} de {totalPages}</span>}
@@ -122,11 +122,10 @@ export default async function BrandPage({
           </Suspense>
         </>
       ) : (
-        <div className="text-center py-16 rounded-2xl transition-all duration-200"
-          style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-          <Fish className="h-10 w-10 mx-auto mb-3 opacity-50" style={{ color: '#4A6080' }} />
-          <p className="mb-3" style={{ color: '#8BA3C7' }}>No hay chollos de {brand} actualmente.</p>
-          <Link href="/marcas" className="font-semibold hover:underline transition-colors" style={{ color: '#00D4FF' }}>Ver todas las marcas</Link>
+        <div className="rounded-2xl border border-marea-border bg-marea-paper py-16 text-center transition-all duration-200">
+          <Fish className="mx-auto mb-3 h-10 w-10 text-marea-muted/50" />
+          <p className="mb-3 text-marea-muted">No hay chollos de {brand} actualmente.</p>
+          <Link href="/marcas" className="font-semibold text-marea-action transition-colors hover:underline">Ver todas las marcas</Link>
         </div>
       )}
     </div>

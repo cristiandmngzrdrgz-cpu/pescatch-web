@@ -76,8 +76,11 @@ function buildFilterUrl(base: string, key: string, value: string, current: Recor
 function Pill({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
   return (
     <Link href={href}
-      className={`text-xs font-medium px-3.5 py-1.5 rounded-full transition-all duration-200 ${active ? 'text-[#0B1120] font-semibold' : 'hover:border-[#00D4FF]/50 hover:text-[#00D4FF]'}`}
-      style={active ? { background: '#00D4FF', boxShadow: '0 0 12px rgba(0,212,255,0.3)' } : { background: '#111827', border: '1px solid #1E3A5F', color: '#8BA3C7' }}>
+      className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${
+        active
+          ? 'bg-marea-action font-semibold text-white'
+          : 'border border-marea-border bg-marea-paper text-marea-muted hover:border-marea-action/50 hover:text-marea-action'
+      }`}>
       {children}
     </Link>
   )
@@ -87,11 +90,10 @@ function ActiveChip({ label, href }: { label: string; href: string }) {
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full transition-colors hover:opacity-80"
-      style={{ background: 'rgba(0,212,255,0.12)', border: '1px solid rgba(0,212,255,0.25)', color: '#6AE8FF' }}
+      className="inline-flex items-center gap-1.5 rounded-full border border-marea-action/25 bg-marea-action/10 px-3 py-1.5 text-xs font-medium text-marea-action transition-colors hover:bg-marea-action/15"
     >
       {label}
-      <X className="h-3 w-3" style={{ color: '#6AE8FF' }} />
+      <X className="h-3 w-3" />
     </Link>
   )
 }
@@ -111,12 +113,11 @@ export default async function SubcategoryPage({
   if (!category || !subcategory) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-20 text-center">
-        <div className="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center"
-          style={{ background: '#1A2535', boxShadow: '0 0 20px rgba(0,212,255,0.1)' }}>
-          <Fish className="h-8 w-8" style={{ color: '#00D4FF' }} />
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-marea-action/10">
+          <Fish className="h-8 w-8 text-marea-action" />
         </div>
-        <h1 className="text-2xl font-extrabold mb-2" style={{ color: '#E8F0FE' }}>Subcategoría no encontrada</h1>
-        <Link href="/categories" className="font-semibold hover:underline transition-colors" style={{ color: '#00D4FF' }}>Ver todas las categorías</Link>
+        <h1 className="mb-2 font-display text-2xl font-bold text-marea-ink">Subcategoría no encontrada</h1>
+        <Link href="/categories" className="font-semibold text-marea-action transition-colors hover:underline">Ver todas las categorías</Link>
       </div>
     )
   }
@@ -164,27 +165,27 @@ export default async function SubcategoryPage({
     <>
       <JsonLd data={[breadcrumbs, collectionSchema]} />
       <div className="mx-auto max-w-7xl px-4 py-8">
-      <nav className="flex items-center gap-2 text-sm mb-6 overflow-x-auto whitespace-nowrap" style={{ color: '#4A6080' }}>
-        <Link href="/" className="hover:text-[#00D4FF] transition-colors">Inicio</Link>
-        <span style={{ color: '#1E3A5F' }}>/</span>
-        <Link href="/categories" className="hover:text-[#00D4FF] transition-colors">Categorías</Link>
-        <span style={{ color: '#1E3A5F' }}>/</span>
-        <Link href={`/categories/${category.slug}`} className="hover:text-[#00D4FF] transition-colors">{category.name}</Link>
-        <span style={{ color: '#1E3A5F' }}>/</span>
-        <span className="font-medium" style={{ color: '#E8F0FE' }}>{subcategory.name}</span>
+      <nav className="mb-6 flex items-center gap-2 overflow-x-auto whitespace-nowrap text-sm text-marea-muted" aria-label="Ruta de navegación">
+        <Link href="/" className="transition-colors hover:text-marea-action">Inicio</Link>
+        <span className="text-marea-border">/</span>
+        <Link href="/categories" className="transition-colors hover:text-marea-action">Categorías</Link>
+        <span className="text-marea-border">/</span>
+        <Link href={`/categories/${category.slug}`} className="transition-colors hover:text-marea-action">{category.name}</Link>
+        <span className="text-marea-border">/</span>
+        <span className="font-medium text-marea-ink">{subcategory.name}</span>
       </nav>
 
-      <h1 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: '#E8F0FE' }}>{subcategory.name}</h1>
-      <p className="mb-6" style={{ color: '#8BA3C7' }}>{category.name} &middot; {total} {total === 1 ? 'chollo' : 'chollos'} en {subcategory.name.toLowerCase()}</p>
+      <h1 className="mb-2 font-display text-3xl font-bold tracking-tight text-marea-ink">{subcategory.name}</h1>
+      <p className="mb-6 text-marea-muted">{category.name} &middot; {total} {total === 1 ? 'chollo' : 'chollos'} en {subcategory.name.toLowerCase()}</p>
 
       {/* Filtros */}
       <FilterDrawer activeCount={activeFilters}>
-        <div className="rounded-2xl p-5 mb-6" style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
+        <div className="mb-6 rounded-2xl border border-marea-border bg-marea-paper p-5">
           <div className="flex flex-wrap items-center gap-4">
             {/* Sort */}
             <div className="flex items-center gap-2">
-              <ArrowUpDown className="h-3.5 w-3.5" style={{ color: '#4A6080' }} />
-              <span className="text-xs mr-1" style={{ color: '#4A6080' }}>Ordenar:</span>
+              <ArrowUpDown className="h-3.5 w-3.5 text-marea-muted" />
+              <span className="mr-1 text-xs text-marea-muted">Ordenar:</span>
               <div className="flex flex-wrap gap-1.5">
                 {SORT_OPTIONS.map(opt => (
                   <Pill key={opt.value}
@@ -198,8 +199,8 @@ export default async function SubcategoryPage({
 
             {/* Store */}
             <div className="flex items-center gap-2">
-              <Store className="h-3.5 w-3.5" style={{ color: '#4A6080' }} />
-              <span className="text-xs mr-1" style={{ color: '#4A6080' }}>Tienda:</span>
+              <Store className="h-3.5 w-3.5 text-marea-muted" />
+              <span className="mr-1 text-xs text-marea-muted">Tienda:</span>
               <div className="flex flex-wrap gap-1.5">
                 {STORE_OPTIONS.map(opt => (
                   <Pill key={opt.value}
@@ -213,8 +214,8 @@ export default async function SubcategoryPage({
 
             {/* Discount */}
             <div className="flex items-center gap-2">
-              <Tag className="h-3.5 w-3.5" style={{ color: '#4A6080' }} />
-              <span className="text-xs mr-1" style={{ color: '#4A6080' }}>Descuento:</span>
+              <Tag className="h-3.5 w-3.5 text-marea-muted" />
+              <span className="mr-1 text-xs text-marea-muted">Descuento:</span>
               <div className="flex flex-wrap gap-1.5">
                 {DISCOUNT_OPTIONS.map(opt => (
                   <Pill key={opt.value}
@@ -228,8 +229,8 @@ export default async function SubcategoryPage({
 
             {/* Price */}
             <div className="flex items-center gap-2">
-              <span className="text-xs mr-1" style={{ color: '#4A6080' }}>Precio:</span>
-              <Suspense fallback={<div className="w-full max-w-xs h-5" />}>
+              <span className="mr-1 text-xs text-marea-muted">Precio:</span>
+              <Suspense fallback={<div className="h-5 w-full max-w-xs" />}>
                 <PriceRangeSlider min={0} max={500} step={5} basePath={baseUrl} />
               </Suspense>
             </div>
@@ -239,12 +240,12 @@ export default async function SubcategoryPage({
 
       {/* Filtros activos */}
       {activeFilters > 0 && (
-        <div className="flex items-center gap-2 flex-wrap mb-6">
+        <div className="mb-6 flex flex-wrap items-center gap-2">
           {sp.store && <ActiveChip label={STORE_OPTIONS.find(o => o.value === sp.store)?.label || sp.store} href={buildFilterUrl(baseUrl, 'store', '', currentParams)} />}
           {sp.minDiscount && <ActiveChip label={`Desde ${sp.minDiscount}%`} href={buildFilterUrl(baseUrl, 'minDiscount', '', currentParams)} />}
           {sp.minPrice && <ActiveChip label={`Desde ${sp.minPrice}€`} href={buildFilterUrl(baseUrl, 'minPrice', '', currentParams)} />}
           {sp.maxPrice && <ActiveChip label={`Hasta ${sp.maxPrice}€`} href={buildFilterUrl(baseUrl, 'maxPrice', '', currentParams)} />}
-          <Link href={clearFiltersUrl} className="text-xs font-medium px-3 py-1.5 hover:underline" style={{ color: '#4A6080' }}>
+          <Link href={clearFiltersUrl} className="px-3 py-1.5 text-xs font-medium text-marea-muted hover:text-marea-action hover:underline">
             Limpiar filtros
           </Link>
         </div>
@@ -268,11 +269,10 @@ export default async function SubcategoryPage({
           </Suspense>
         </>
       ) : (
-        <div className="text-center py-16 rounded-2xl transition-all duration-200"
-          style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-          <Fish className="h-10 w-10 mx-auto mb-3 opacity-50" style={{ color: '#4A6080' }} />
-          <p className="mb-3" style={{ color: '#8BA3C7' }}>No hay chollos en esta subcategoría actualmente.</p>
-          <Link href={clearFiltersUrl} className="font-semibold hover:underline transition-colors" style={{ color: '#00D4FF' }}>
+        <div className="rounded-2xl border border-marea-border bg-marea-paper py-16 text-center transition-all duration-200">
+          <Fish className="mx-auto mb-3 h-10 w-10 text-marea-muted/50" />
+          <p className="mb-3 text-marea-muted">No hay chollos en esta subcategoría actualmente.</p>
+          <Link href={clearFiltersUrl} className="font-semibold text-marea-action transition-colors hover:underline">
             Ver todos en {category.name}
           </Link>
         </div>

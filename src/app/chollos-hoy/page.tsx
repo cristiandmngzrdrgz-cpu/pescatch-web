@@ -97,14 +97,13 @@ export default async function ChollosHoyPage() {
       <div className="mx-auto max-w-7xl px-4 py-8">
         <div className="mb-10">
           <Breadcrumb items={[{ label: 'Inicio', href: '/' }, { label: 'Chollos de Hoy' }]} />
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-              style={{ background: 'rgba(0,212,255,0.1)', border: '1px solid rgba(0,212,255,0.2)' }}>
-              <Clock className="h-5 w-5" style={{ color: '#00D4FF' }} />
+          <div className="mb-2 flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-marea-action/20 bg-marea-action/10">
+              <Clock className="h-5 w-5 text-marea-action" />
             </div>
-            <h1 className="text-3xl font-extrabold tracking-tight" style={{ color: '#E8F0FE' }}>Chollos de Hoy</h1>
+            <h1 className="font-display text-3xl font-bold tracking-tight text-marea-ink">Chollos de Hoy</h1>
           </div>
-          <p style={{ color: '#8BA3C7' }}>
+          <p className="text-marea-muted">
             {isFallback
               ? 'Hoy aún no se ha publicado ningún chollo nuevo, así que te mostramos las ofertas más recientes.'
               : `Los chollos publicados hoy, verificados y listos para aprovechar: ${dealsToShow.length} ${dealsToShow.length === 1 ? 'oferta' : 'ofertas'}.`}
@@ -118,18 +117,18 @@ export default async function ChollosHoyPage() {
             ))}
           </div>
         ) : (
-          <div className="text-center py-16 rounded-2xl" style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-            <p className="mb-3" style={{ color: '#8BA3C7' }}>No hay chollos publicados todavía.</p>
-            <Link href="/top-chollos" className="font-semibold hover:underline transition-colors" style={{ color: '#00D4FF' }}>
+          <div className="rounded-2xl border border-marea-border bg-marea-paper py-16 text-center">
+            <p className="mb-3 text-marea-muted">No hay chollos publicados todavía.</p>
+            <Link href="/top-chollos" className="font-semibold text-marea-action transition-colors hover:underline">
               Ver los top chollos
             </Link>
           </div>
         )}
 
         {/* Bloque SEO: intro + FAQ */}
-        <section className="mt-16 pt-8" style={{ borderTop: '1px solid #1E3A5F' }}>
+        <section className="mt-16 border-t border-marea-border pt-8">
           <div className="max-w-3xl">
-            <p className="text-sm leading-relaxed" style={{ color: '#8BA3C7' }}>
+            <p className="text-sm leading-relaxed text-marea-muted">
               Cada día en PesCatch revisamos las ofertas de material de pesca en Amazon y AliExpress y
               publicamos los chollos que superan nuestra verificación de precio. Esta página reúne todo lo que se ha
               añadido hoy: carretes, cañas, señuelos, cajas, ropa y accesorios. Si buscas novedades frescas, vuelve
@@ -137,27 +136,24 @@ export default async function ChollosHoyPage() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-3 max-w-3xl">
+          <div className="mt-8 grid max-w-3xl gap-3">
             {FAQ.map((item) => (
               <details key={item.question}
-                className="rounded-xl px-5 py-4 transition-all duration-200 group"
-                style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-                <summary className="flex items-center justify-between gap-3 cursor-pointer list-none font-semibold text-sm"
-                  style={{ color: '#E8F0FE' }}>
+                className="group rounded-xl border border-marea-border bg-marea-paper px-5 py-4 transition-all duration-200">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-marea-ink">
                   {item.question}
-                  <ChevronDown className="h-4 w-4 flex-shrink-0 transition-transform duration-200 group-open:rotate-180" style={{ color: '#00D4FF' }} />
+                  <ChevronDown className="h-4 w-4 flex-shrink-0 text-marea-action transition-transform duration-200 group-open:rotate-180" />
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed" style={{ color: '#8BA3C7' }}>{item.answer}</p>
+                <p className="mt-3 text-sm leading-relaxed text-marea-muted">{item.answer}</p>
               </details>
             ))}
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-2">
-            <span className="text-sm mr-1" style={{ color: '#4A6080' }}>Explora por categoría:</span>
+            <span className="mr-1 text-sm text-marea-muted">Explora por categoría:</span>
             {CATEGORIES.map((cat) => (
               <Link key={cat.id} href={`/categories/${cat.slug}`}
-                className="text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all duration-200 hover:border-[#00D4FF]/50 hover:text-[#00D4FF]"
-                style={{ background: '#111827', border: '1px solid #1E3A5F', color: '#8BA3C7' }}>
+                className="rounded-full border border-marea-border bg-marea-paper px-3.5 py-1.5 text-xs font-semibold text-marea-muted transition-all duration-200 hover:border-marea-action/50 hover:text-marea-action">
                 {cat.name}
               </Link>
             ))}

@@ -90,25 +90,24 @@ export default async function TopChollosPage() {
       <div className="mx-auto max-w-7xl px-4 py-8">
         <div className="mb-10">
           <Breadcrumb items={[{ label: 'Inicio', href: '/' }, { label: 'Top Chollos' }]} />
-          <h1 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: '#E8F0FE' }}>
+          <h1 className="mb-2 font-display text-3xl font-bold tracking-tight text-marea-ink">
             Top Chollos de Pesca
           </h1>
-          <p style={{ color: '#8BA3C7' }}>
+          <p className="text-marea-muted">
             Las mejores ofertas de material de pesca: los mayores descuentos y los chollos más votados por la comunidad, con precios verificados cada día.
           </p>
         </div>
 
         {/* Mayores descuentos */}
         <section className="mb-14">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-1 h-8 rounded-full" style={{ background: 'linear-gradient(180deg, #FFB800, #FF4757)' }} />
+          <div className="mb-6 flex items-center gap-3">
+            <div className="h-8 w-1 rounded-full bg-marea-discount" />
             <div>
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-1"
-                style={{ background: 'rgba(255,184,0,0.12)', border: '1px solid rgba(255,184,0,0.25)', color: '#FFB800' }}>
+              <div className="mb-1 inline-flex items-center gap-2 rounded-full border border-marea-discount/25 bg-marea-discount/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-marea-discount">
                 <Zap className="h-3 w-3" />
                 Hot
               </div>
-              <h2 className="text-2xl font-bold tracking-tight" style={{ color: '#E8F0FE' }}>Mayores Descuentos</h2>
+              <h2 className="font-display text-2xl font-bold tracking-tight text-marea-ink">Mayores Descuentos</h2>
             </div>
           </div>
 
@@ -119,23 +118,22 @@ export default async function TopChollosPage() {
               ))}
             </div>
           ) : (
-            <div className="text-center py-12 rounded-2xl" style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-              <p style={{ color: '#8BA3C7' }}>Aún no hay chollos con descuento activo. Vuelve más tarde.</p>
+            <div className="rounded-2xl border border-marea-border bg-marea-paper py-12 text-center">
+              <p className="text-marea-muted">Aún no hay chollos con descuento activo. Vuelve más tarde.</p>
             </div>
           )}
         </section>
 
         {/* Más votados */}
         <section>
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-1 h-8 rounded-full" style={{ background: 'linear-gradient(180deg, #00D4FF, #26DE81)' }} />
+          <div className="mb-6 flex items-center gap-3">
+            <div className="h-8 w-1 rounded-full bg-marea-action" />
             <div>
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-1"
-                style={{ background: 'rgba(0,212,255,0.12)', border: '1px solid rgba(0,212,255,0.25)', color: '#00D4FF' }}>
-                <Star className="h-3 w-3" fill="#00D4FF" />
+              <div className="mb-1 inline-flex items-center gap-2 rounded-full border border-marea-action/25 bg-marea-action/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-marea-action">
+                <Star className="h-3 w-3 fill-current" />
                 Populares
               </div>
-              <h2 className="text-2xl font-bold tracking-tight" style={{ color: '#E8F0FE' }}>Más Votados por la Comunidad</h2>
+              <h2 className="font-display text-2xl font-bold tracking-tight text-marea-ink">Más Votados por la Comunidad</h2>
             </div>
           </div>
 
@@ -147,36 +145,33 @@ export default async function TopChollosPage() {
         </section>
 
         {/* Bloque SEO: intro + FAQ */}
-        <section className="mt-16 pt-8" style={{ borderTop: '1px solid #1E3A5F' }}>
+        <section className="mt-16 border-t border-marea-border pt-8">
           <div className="max-w-3xl">
-            <p className="text-sm leading-relaxed" style={{ color: '#8BA3C7' }}>
+            <p className="text-sm leading-relaxed text-marea-muted">
               En PesCatch rastreamos a diario las ofertas de material de pesca en Amazon y AliExpress y
               las ordenamos aquí por su descuento real y por la valoración de la comunidad. Si buscas carretes, cañas,
               señuelos o accesorios al mejor precio, este es el ranking con los chollos más interesantes del momento.
             </p>
           </div>
 
-          <div className="mt-8 grid gap-3 max-w-3xl">
+          <div className="mt-8 grid max-w-3xl gap-3">
             {FAQ.map((item) => (
               <details key={item.question}
-                className="rounded-xl px-5 py-4 transition-all duration-200 group"
-                style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-                <summary className="flex items-center justify-between gap-3 cursor-pointer list-none font-semibold text-sm"
-                  style={{ color: '#E8F0FE' }}>
+                className="group rounded-xl border border-marea-border bg-marea-paper px-5 py-4 transition-all duration-200">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-marea-ink">
                   {item.question}
-                  <ChevronDown className="h-4 w-4 flex-shrink-0 transition-transform duration-200 group-open:rotate-180" style={{ color: '#00D4FF' }} />
+                  <ChevronDown className="h-4 w-4 flex-shrink-0 text-marea-action transition-transform duration-200 group-open:rotate-180" />
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed" style={{ color: '#8BA3C7' }}>{item.answer}</p>
+                <p className="mt-3 text-sm leading-relaxed text-marea-muted">{item.answer}</p>
               </details>
             ))}
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-2">
-            <span className="text-sm mr-1" style={{ color: '#4A6080' }}>Explora por categoría:</span>
+            <span className="mr-1 text-sm text-marea-muted">Explora por categoría:</span>
             {CATEGORIES.map((cat) => (
               <Link key={cat.id} href={`/categories/${cat.slug}`}
-                className="text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all duration-200 hover:border-[#00D4FF]/50 hover:text-[#00D4FF]"
-                style={{ background: '#111827', border: '1px solid #1E3A5F', color: '#8BA3C7' }}>
+                className="rounded-full border border-marea-border bg-marea-paper px-3.5 py-1.5 text-xs font-semibold text-marea-muted transition-all duration-200 hover:border-marea-action/50 hover:text-marea-action">
                 {cat.name}
               </Link>
             ))}

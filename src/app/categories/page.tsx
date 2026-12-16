@@ -43,14 +43,13 @@ export default async function CategoriesPage() {
     <>
       <JsonLd data={[breadcrumbs]} />
     <div className="mx-auto max-w-7xl px-4 py-8">
-      <div className="text-center mb-12">
-        <div className="inline-flex items-center gap-2 mb-4 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider"
-          style={{ background: 'rgba(0,212,255,0.08)', border: '1px solid rgba(0,212,255,0.15)', color: '#00D4FF' }}>
+      <div className="mb-12 text-center">
+        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-marea-action/20 bg-marea-action/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-marea-action">
           <Fish className="h-3 w-3" />
           Explora
         </div>
-        <h1 className="text-3xl font-extrabold tracking-tight" style={{ color: '#E8F0FE' }}>Categorías</h1>
-        <p className="mt-2 text-lg" style={{ color: '#8BA3C7' }}>Explora los chollos por tipo de material de pesca</p>
+        <h1 className="font-display text-3xl font-bold tracking-tight text-marea-ink">Categorías</h1>
+        <p className="mt-2 text-lg text-marea-muted">Explora los chollos por tipo de material de pesca</p>
       </div>
 
       <div className="space-y-16">
@@ -59,33 +58,30 @@ export default async function CategoriesPage() {
 
           return (
             <section key={cat.id}>
-              <div className="flex items-center justify-between mb-5">
+              <div className="mb-5 flex items-center justify-between">
                 <div>
-                  <h2 className="text-2xl font-bold flex items-center gap-2" style={{ color: '#E8F0FE' }}>
-                    <div className="w-9 h-9 rounded-xl flex items-center justify-center"
-                      style={{ background: '#1A2535', boxShadow: '0 0 10px rgba(0,212,255,0.08)' }}>
-                      <Fish className="h-5 w-5" style={{ color: '#00D4FF' }} />
+                  <h2 className="flex items-center gap-2 font-display text-2xl font-bold text-marea-ink">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-marea-action/10">
+                      <Fish className="h-5 w-5 text-marea-action" />
                     </div>
                     {cat.name}
                   </h2>
-                  <p className="text-sm mt-1 ml-11" style={{ color: '#4A6080' }}>
+                  <p className="ml-11 mt-1 text-sm text-marea-muted">
                     {cat.description} &middot; {catDeals.length} {catDeals.length === 1 ? 'chollo disponible' : 'chollos disponibles'}
                   </p>
                 </div>
                 <Link href={`/categories/${cat.slug}`}
-                  className="text-sm font-semibold transition-colors duration-200 hover:text-[#00D4FF] whitespace-nowrap flex items-center gap-1"
-                  style={{ color: '#00D4FF' }}>
+                  className="group flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-marea-action transition-colors duration-200 hover:underline">
                   Ver todo
                   <span className="inline-block transition-transform group-hover:translate-x-0.5">&rarr;</span>
                 </Link>
               </div>
 
               {cat.subcategories.length > 0 && (
-                <div className="flex flex-wrap gap-2 mb-5 ml-11">
+                <div className="mb-5 ml-11 flex flex-wrap gap-2">
                   {cat.subcategories.map((sub) => (
                     <Link key={sub.id} href={`/categories/${cat.slug}/${sub.slug}`}
-                      className="text-xs font-medium px-3.5 py-1.5 rounded-full transition-all duration-200 hover:border-[#00D4FF]/50 hover:text-[#00D4FF]"
-                      style={{ background: '#111827', border: '1px solid #1E3A5F', color: '#8BA3C7' }}>
+                      className="rounded-full border border-marea-border bg-marea-paper px-3.5 py-1.5 text-xs font-medium text-marea-muted transition-all duration-200 hover:border-marea-action/50 hover:text-marea-action">
                       {sub.name}
                     </Link>
                   ))}
@@ -99,10 +95,9 @@ export default async function CategoriesPage() {
                   ))}
                 </div>
               ) : (
-                <div className="rounded-2xl p-8 text-center transition-all duration-200"
-                  style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-                  <Fish className="h-8 w-8 mx-auto mb-2 opacity-50" style={{ color: '#4A6080' }} />
-                  <p className="text-sm" style={{ color: '#4A6080' }}>No hay chollos en esta categoría actualmente.</p>
+                <div className="rounded-2xl border border-marea-border bg-marea-paper p-8 text-center transition-all duration-200">
+                  <Fish className="mx-auto mb-2 h-8 w-8 text-marea-muted/50" />
+                  <p className="text-sm text-marea-muted">No hay chollos en esta categoría actualmente.</p>
                 </div>
               )}
             </section>

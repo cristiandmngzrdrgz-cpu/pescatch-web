@@ -75,36 +75,34 @@ export default async function MarcasPage() {
     <>
       <JsonLd data={[breadcrumbs]} />
       <div className="mx-auto max-w-7xl px-4 py-8">
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 mb-4 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider"
-            style={{ background: 'rgba(0,212,255,0.08)', border: '1px solid rgba(0,212,255,0.15)', color: '#00D4FF' }}>
+        <div className="mb-12 text-center">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-marea-action/20 bg-marea-action/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-marea-action">
             <Fish className="h-3 w-3" />
             Marcas
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight" style={{ color: '#E8F0FE' }}>Marcas de Pesca</h1>
-          <p className="mt-2 text-lg" style={{ color: '#8BA3C7' }}>Explora chollos por marca de material de pesca</p>
+          <h1 className="font-display text-3xl font-bold tracking-tight text-marea-ink">Marcas de Pesca</h1>
+          <p className="mt-2 text-lg text-marea-muted">Explora chollos por marca de material de pesca</p>
         </div>
 
         {brands.length > 0 ? (
           <>
             {/* Populares */}
             <section className="mb-12">
-              <h2 className="text-xl font-bold mb-5" style={{ color: '#E8F0FE' }}>Marcas populares</h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+              <h2 className="mb-5 font-display text-xl font-bold text-marea-ink">Marcas populares</h2>
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                 {brands
                   .filter(b => POPULAR_BRANDS.some(p => p.toLowerCase() === b.brand.toLowerCase()))
                   .map(b => {
                     const slug = brandSlug(b.brand)
                     return (
                       <Link key={slug} href={`/marca/${slug}`}
-                        className="group relative rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(0,212,255,0.1)]"
-                        style={{ background: '#111827', border: '1px solid #1E3A5F', aspectRatio: '1' }}>
+                        className="group relative overflow-hidden rounded-2xl border border-marea-border bg-marea-paper transition-all duration-300 hover:-translate-y-1 hover:border-marea-action/40 hover:shadow-[0_10px_30px_rgba(11,26,48,0.08)]"
+                        style={{ aspectRatio: '1' }}>
                         <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
-                          <h3 className="font-bold text-sm mb-1 group-hover:text-[#00D4FF] transition-colors" style={{ color: '#E8F0FE' }}>{b.brand}</h3>
-                          <p className="text-xs" style={{ color: '#4A6080' }}>{b.count} {b.count === 1 ? 'chollo' : 'chollos'}</p>
+                          <h3 className="mb-1 text-sm font-bold text-marea-ink transition-colors group-hover:text-marea-action">{b.brand}</h3>
+                          <p className="text-xs text-marea-muted">{b.count} {b.count === 1 ? 'chollo' : 'chollos'}</p>
                           {b.max_discount > 0 && (
-                            <span className="text-[0.65rem] font-bold mt-2 px-2 py-0.5 rounded-full"
-                              style={{ background: 'rgba(0,212,255,0.1)', color: '#00D4FF' }}>
+                            <span className="mt-2 rounded-full bg-marea-discount/10 px-2 py-0.5 text-[0.65rem] font-bold text-marea-discount">
                               Hasta -{b.max_discount}%
                             </span>
                           )}
@@ -117,22 +115,21 @@ export default async function MarcasPage() {
 
             {/* Todas */}
             <section>
-              <h2 className="text-xl font-bold mb-5" style={{ color: '#E8F0FE' }}>Todas las marcas</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <h2 className="mb-5 font-display text-xl font-bold text-marea-ink">Todas las marcas</h2>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {brands.map(b => {
                   const slug = brandSlug(b.brand)
                   return (
                     <Link key={slug} href={`/marca/${slug}`}
-                      className="flex items-center justify-between rounded-xl p-4 transition-all duration-200 hover:border-[#00D4FF]/30 group"
-                      style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
+                      className="group flex items-center justify-between rounded-xl border border-marea-border bg-marea-paper p-4 transition-all duration-200 hover:border-marea-action/40">
                       <div>
-                        <span className="font-medium text-sm group-hover:text-[#00D4FF] transition-colors" style={{ color: '#E8F0FE' }}>{b.brand}</span>
-                        <div className="flex items-center gap-3 mt-1">
-                          <span className="text-xs" style={{ color: '#4A6080' }}>{b.count} {b.count === 1 ? 'chollo' : 'chollos'}</span>
-                          <span className="text-xs" style={{ color: '#4A6080' }}>Desde {b.min_price.toFixed(0)}€</span>
+                        <span className="text-sm font-medium text-marea-ink transition-colors group-hover:text-marea-action">{b.brand}</span>
+                        <div className="mt-1 flex items-center gap-3">
+                          <span className="text-xs text-marea-muted">{b.count} {b.count === 1 ? 'chollo' : 'chollos'}</span>
+                          <span className="text-xs text-marea-muted">Desde {b.min_price.toFixed(0)}€</span>
                         </div>
                       </div>
-                      <span className="text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: '#00D4FF' }}>
+                      <span className="text-xs font-semibold text-marea-action opacity-0 transition-opacity group-hover:opacity-100">
                         Ver &rarr;
                       </span>
                     </Link>
@@ -142,10 +139,10 @@ export default async function MarcasPage() {
             </section>
           </>
         ) : (
-          <div className="text-center py-16 rounded-2xl" style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-            <Fish className="h-10 w-10 mx-auto mb-3 opacity-50" style={{ color: '#4A6080' }} />
-            <p style={{ color: '#8BA3C7' }}>No hay marcas con chollos disponibles actualmente.</p>
-            <Link href="/" className="font-semibold hover:underline transition-colors mt-3 inline-block" style={{ color: '#00D4FF' }}>Volver al inicio</Link>
+          <div className="rounded-2xl border border-marea-border bg-marea-paper py-16 text-center">
+            <Fish className="mx-auto mb-3 h-10 w-10 text-marea-muted/50" />
+            <p className="text-marea-muted">No hay marcas con chollos disponibles actualmente.</p>
+            <Link href="/" className="mt-3 inline-block font-semibold text-marea-action transition-colors hover:underline">Volver al inicio</Link>
           </div>
         )}
       </div>
