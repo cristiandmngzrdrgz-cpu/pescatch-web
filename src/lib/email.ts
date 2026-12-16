@@ -39,26 +39,40 @@ export async function sendAdminNotification(subject: string, html: string): Prom
   return sendEmail(ADMIN_EMAIL, `[PesCatch Admin] ${subject}`, html)
 }
 
+// Paleta «Marea»: hueso #F4F1E9, tinta #0B1A30, borde #E3DED2, navy #0F1B2D.
+// Naranja #D9480F solo descuento, teal #0E7490 solo acción, verde #15803D solo éxito.
 function emailStyles() {
   return `
     <style>
-      body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0B1120; color: #E8F0FE; margin: 0; padding: 0; }
-      .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-      .header { text-align: center; padding: 30px 20px; background: linear-gradient(135deg, #0B1A30, #111827); border-radius: 16px 16px 0 0; border-bottom: 2px solid #00D4FF; }
-      .header h1 { color: #E8F0FE; margin: 0; font-size: 28px; }
-      .header p { color: #8BA3C7; margin: 8px 0 0; }
-      .content { background: #111827; padding: 30px; border-radius: 0 0 16px 16px; }
-      .deal-card { background: #0B1120; border: 1px solid #1E3A5F; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-      .deal-title { color: #E8F0FE; font-size: 16px; font-weight: 700; margin: 0 0 8px; }
-      .deal-price { color: #FFB800; font-size: 24px; font-weight: 800; }
-      .deal-original { color: #4A6080; text-decoration: line-through; font-size: 14px; margin-left: 8px; }
-      .deal-discount { background: #FF4757; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 700; }
-      .btn { display: inline-block; padding: 12px 24px; background: linear-gradient(135deg, #00D4FF, #0099CC); color: #0B1120; text-decoration: none; border-radius: 24px; font-weight: 700; }
-      .btn-green { background: linear-gradient(135deg, #26DE81, #1DBB6E); }
-      .footer { text-align: center; padding: 20px; color: #4A6080; font-size: 12px; }
-      .footer a { color: #00D4FF; }
+      @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;600;700&display=swap');
+      body { font-family: 'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: #F4F1E9; color: #0B1A30; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+      .container { max-width: 600px; margin: 0 auto; padding: 24px 16px; }
+      .header { text-align: center; padding: 28px 24px; background: #0F1B2D; border-radius: 16px 16px 0 0; }
+      .header h1 { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; color: #F4F1E9; margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+      .header p { color: #C7D0DB; margin: 8px 0 0; font-size: 14px; }
+      .content { background: #FFFFFF; padding: 28px 24px; border: 1px solid #E3DED2; border-top: 0; border-radius: 0 0 16px 16px; }
+      .deal-card { background: #FFFFFF; border: 1px solid #E3DED2; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+      .deal-title { color: #0B1A30; font-size: 16px; font-weight: 700; line-height: 1.35; margin: 0 0 10px; }
+      .deal-price { color: #0B1A30; font-size: 24px; font-weight: 800; }
+      .deal-original { color: #5B6B7C; text-decoration: line-through; font-size: 14px; margin-left: 8px; }
+      .deal-discount { background: #D9480F; color: #FFFFFF; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+      .deal-store { color: #5B6B7C; font-size: 13px; margin: 4px 0; }
+      .btn { display: inline-block; padding: 12px 22px; background: #0E7490; color: #FFFFFF; text-decoration: none; border-radius: 10px; font-weight: 700; font-size: 14px; }
+      .btn-secondary { background: #F4F1E9; color: #0B1A30; border: 1px solid #E3DED2; }
+      .footer { text-align: center; padding: 20px; color: #5B6B7C; font-size: 12px; }
+      .footer a { color: #0E7490; }
     </style>
   `
+}
+
+function discountBadge(discountPercent: number, originalPrice: number, salePrice: number): string {
+  if (discountPercent <= 0 || originalPrice <= salePrice) return ''
+  return `<span class="deal-discount">-${discountPercent}%</span>`
+}
+
+function originalPriceTag(originalPrice: number, salePrice: number): string {
+  if (originalPrice <= salePrice) return ''
+  return `<span class="deal-original">${originalPrice.toFixed(2).replace('.', ',')}€</span>`
 }
 
 export function buildNewsletterHtml(deals: Array<{
@@ -74,12 +88,12 @@ export function buildNewsletterHtml(deals: Array<{
   const dealsHtml = deals.map(deal => `
     <div class="deal-card">
       <p class="deal-title">${deal.title}</p>
-      <div style="display: flex; align-items: center; gap: 8px; margin: 8px 0;">
-        <span class="deal-price">${deal.salePrice.toFixed(2)}€</span>
-        <span class="deal-original">${deal.originalPrice.toFixed(2)}€</span>
-        <span class="deal-discount">-${deal.discountPercent}%</span>
+      <div style="margin: 8px 0;">
+        <span class="deal-price">${deal.salePrice.toFixed(2).replace('.', ',')}€</span>
+        ${originalPriceTag(deal.originalPrice, deal.salePrice)}
+        ${discountBadge(deal.discountPercent, deal.originalPrice, deal.salePrice)}
       </div>
-      <p style="color: #8BA3C7; font-size: 13px; margin: 4px 0;">${deal.storeName}</p>
+      <p class="deal-store">${deal.storeName}</p>
       <a href="${BASE_URL}/deals/${deal.slug}" class="btn" style="margin-top: 8px;">Ver chollo</a>
     </div>
   `).join('')
@@ -96,9 +110,9 @@ export function buildNewsletterHtml(deals: Array<{
         </div>
         <div class="content">
           ${dealsHtml}
-          <div style="text-align: center; margin-top: 30px;">
+          <div style="text-align: center; margin-top: 28px;">
             <a href="${BASE_URL}/search" class="btn">Ver todos los chollos</a>
-            <a href="https://t.me/pescatch" class="btn" style="background: linear-gradient(135deg, #229ED9, #1E7CB9); margin-left: 8px;">Canal de Telegram</a>
+            <a href="https://t.me/pescatch" class="btn btn-secondary" style="margin-left: 8px;">Canal de Telegram</a>
           </div>
         </div>
         <div class="footer">
@@ -135,15 +149,15 @@ export function buildPriceAlertHtml(deal: {
         <div class="content">
           <div class="deal-card">
             <p class="deal-title">${deal.title}</p>
-            <div style="display: flex; align-items: center; gap: 8px; margin: 12px 0;">
-              <span class="deal-price">${deal.salePrice.toFixed(2)}€</span>
-              <span class="deal-original">${deal.originalPrice.toFixed(2)}€</span>
+            <div style="margin: 12px 0;">
+              <span class="deal-price">${deal.salePrice.toFixed(2).replace('.', ',')}€</span>
+              ${originalPriceTag(deal.originalPrice, deal.salePrice)}
             </div>
-            <p style="color: #26DE81; font-size: 14px; font-weight: 600;">
-              ⬇️ Ha bajado ${savings.toFixed(2)}€ (antes ${deal.previousPrice.toFixed(2)}€)
+            <p style="color: #15803D; font-size: 14px; font-weight: 600;">
+              ⬇️ Ha bajado ${savings.toFixed(2).replace('.', ',')}€ (antes ${deal.previousPrice.toFixed(2).replace('.', ',')}€)
             </p>
-            <p style="color: #8BA3C7; font-size: 13px;">${deal.storeName}</p>
-            <a href="${BASE_URL}/deals/${deal.slug}" class="btn btn-green" style="margin-top: 12px;">Ver chollo ahora</a>
+            <p class="deal-store">${deal.storeName}</p>
+            <a href="${BASE_URL}/deals/${deal.slug}" class="btn" style="margin-top: 12px;">Ver chollo ahora</a>
           </div>
         </div>
         <div class="footer">
@@ -191,12 +205,12 @@ export function buildWelcomeHtml(deals: Array<{
   const dealsHtml = deals.slice(0, 3).map(deal => `
     <div class="deal-card">
       <p class="deal-title">${deal.title}</p>
-      <div style="display: flex; align-items: center; gap: 8px; margin: 8px 0;">
+      <div style="margin: 8px 0;">
         <span class="deal-price">${deal.salePrice.toFixed(2).replace('.', ',')}€</span>
-        <span class="deal-original">${deal.originalPrice.toFixed(2).replace('.', ',')}€</span>
-        <span class="deal-discount">-${deal.discountPercent}%</span>
+        ${originalPriceTag(deal.originalPrice, deal.salePrice)}
+        ${discountBadge(deal.discountPercent, deal.originalPrice, deal.salePrice)}
       </div>
-      <p style="color: #8BA3C7; font-size: 13px; margin: 4px 0;">${deal.storeName}</p>
+      <p class="deal-store">${deal.storeName}</p>
       <a href="${BASE_URL}/deals/${deal.slug}" class="btn" style="margin-top: 8px;">Ver chollo</a>
     </div>
   `).join('')
@@ -212,28 +226,28 @@ export function buildWelcomeHtml(deals: Array<{
           <p>Los mejores chollos de pesca, directos a tu bandeja de entrada</p>
         </div>
         <div class="content">
-          <p style="font-size: 16px; line-height: 1.7; color: #E8F0FE;">
-            Gracias por suscribirte. Cada semana te enviaremos los mejores descuentos en material de pesca 
+          <p style="font-size: 16px; line-height: 1.7; color: #0B1A30;">
+            Gracias por suscribirte. Cada semana te enviaremos los mejores descuentos en material de pesca
             que encontramos en Amazon y AliExpress, verificados por nuestro equipo.
           </p>
-          
-          <h2 style="color: #E8F0FE; margin-top: 30px; margin-bottom: 20px;">🔥 Top chollos de bienvenida</h2>
+
+          <h2 style="color: #0B1A30; margin-top: 30px; margin-bottom: 20px; font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 22px;">🔥 Top chollos de bienvenida</h2>
           ${dealsHtml}
-          
+
           <div style="text-align: center; margin: 30px 0;">
-            <a href="${guideUrl}" class="btn" style="background: linear-gradient(135deg, #FFB800, #FF8C00);">
+            <a href="${guideUrl}" class="btn">
               📖 Guía: Cómo elegir tu equipo de pesca
             </a>
           </div>
-          
-          <div style="text-align: center; margin: 20px 0; padding: 20px; background: rgba(0,212,255,0.1); border-radius: 12px; border: 1px solid rgba(0,212,255,0.3);">
-            <p style="color: #00D4FF; font-weight: 600; margin: 0 0 10px;">📱 Únete a nuestro canal de Telegram</p>
-            <p style="color: #8BA3C7; font-size: 14px; margin: 0;">Recibe alertas instantáneas de chollos flash</p>
-            <a href="https://t.me/pescatch" class="btn" style="margin-top: 10px; background: linear-gradient(135deg, #229ED9, #1E7CB9);">Entrar al canal</a>
+
+          <div style="text-align: center; margin: 20px 0; padding: 20px; background: #F4F1E9; border-radius: 14px; border: 1px solid #E3DED2;">
+            <p style="color: #0E7490; font-weight: 700; margin: 0 0 10px;">📱 Únete a nuestro canal de Telegram</p>
+            <p style="color: #5B6B7C; font-size: 14px; margin: 0;">Recibe alertas instantáneas de chollos flash</p>
+            <a href="https://t.me/pescatch" class="btn" style="margin-top: 10px;">Entrar al canal</a>
           </div>
-          
+
           <div style="text-align: center; margin-top: 30px;">
-            <a href="${BASE_URL}/search" class="btn">Ver todos los chollos</a>
+            <a href="${BASE_URL}/search" class="btn btn-secondary">Ver todos los chollos</a>
           </div>
         </div>
         <div class="footer">
