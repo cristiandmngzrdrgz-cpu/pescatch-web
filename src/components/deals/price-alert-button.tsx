@@ -73,44 +73,39 @@ export function PriceAlertButton({ dealId, currentPrice, alertCancelled = false 
       <Button
         variant="outline"
         size="sm"
-        className="w-full h-11 rounded-xl"
-        style={{
-          borderColor: cancelled ? '#26DE81' : 'rgba(0,212,255,0.4)',
-          color: cancelled ? '#26DE81' : '#00D4FF',
-          background: cancelled ? 'rgba(38,222,129,0.08)' : 'rgba(0,212,255,0.06)',
-        }}
+        className={`h-11 w-full rounded-xl ${cancelled ? 'border-marea-success bg-marea-success/5 text-marea-success' : 'border-marea-border bg-marea-paper text-marea-ink hover:border-marea-action/50 hover:text-marea-action'}`}
         onClick={() => {
           if (!email && storedEmail) setEmail(storedEmail)
           setOpen(true)
         }}
       >
-        <Bell className="h-4 w-4 mr-1.5" />
+        <Bell className="mr-1.5 h-4 w-4" />
         {cancelled ? 'Alerta reactivable' : 'Avísame si baja de precio'}
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
+        <DialogContent className="border border-marea-border bg-marea-paper text-marea-ink">
           <DialogHeader>
-            <DialogTitle style={{ color: '#E8F0FE' }}>🔔 Alerta de precio</DialogTitle>
-            <DialogDescription style={{ color: '#8BA3C7' }}>
+            <DialogTitle className="font-display text-lg font-bold text-marea-ink">Alerta de precio</DialogTitle>
+            <DialogDescription className="text-marea-muted">
               Te avisaremos por email cuando el precio baje de tu objetivo. Precio actual:{' '}
-              <span style={{ color: '#FFB800', fontWeight: 700 }}>{formatPrice(currentPrice)}</span>
+              <span className="font-bold text-marea-ink">{formatPrice(currentPrice)}</span>
             </DialogDescription>
           </DialogHeader>
 
           {status === 'success' ? (
             <div className="space-y-3">
-              <p className="text-sm font-semibold" style={{ color: '#26DE81' }}>
+              <p className="text-sm font-semibold text-marea-success">
                 ¡Alerta activada! Te avisaremos si baja de precio.
               </p>
-              <Button variant="outline" className="w-full rounded-xl" style={{ borderColor: '#1E3A5F', color: '#8BA3C7' }} onClick={() => setOpen(false)}>
+              <Button variant="outline" className="w-full rounded-xl border-marea-border text-marea-ink hover:bg-marea-bone" onClick={() => setOpen(false)}>
                 Cerrar
               </Button>
             </div>
           ) : (
             <form onSubmit={submit} className="space-y-3">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium" style={{ color: '#4A6080' }}>
+                <label className="text-xs font-medium text-marea-muted">
                   Tu email
                 </label>
                 <Input
@@ -119,16 +114,11 @@ export function PriceAlertButton({ dealId, currentPrice, alertCancelled = false 
                   placeholder="tu@email.com"
                   value={email || (open && storedEmail ? storedEmail : '')}
                   onChange={e => setEmail(e.target.value)}
-                  className="h-10 text-sm rounded-xl"
-                  style={{
-                    background: 'rgba(255,255,255,0.03)',
-                    border: status === 'error' ? '1px solid rgba(239,68,68,0.5)' : '1px solid rgba(30,58,95,0.5)',
-                    color: '#E8F0FE',
-                  }}
+                  className={`h-10 rounded-xl bg-marea-paper text-sm text-marea-ink placeholder:text-marea-muted ${status === 'error' ? 'border-red-500' : 'border-marea-border'}`}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-medium" style={{ color: '#4A6080' }}>
+                <label className="text-xs font-medium text-marea-muted">
                   Precio objetivo (opcional)
                 </label>
                 <Input
@@ -138,25 +128,19 @@ export function PriceAlertButton({ dealId, currentPrice, alertCancelled = false 
                   placeholder={formatPrice(currentPrice)}
                   value={targetPrice}
                   onChange={e => setTargetPrice(e.target.value)}
-                  className="h-10 text-sm rounded-xl"
-                  style={{
-                    background: 'rgba(255,255,255,0.03)',
-                    border: '1px solid rgba(30,58,95,0.5)',
-                    color: '#E8F0FE',
-                  }}
+                  className="h-10 rounded-xl border-marea-border bg-marea-paper text-sm text-marea-ink placeholder:text-marea-muted"
                 />
-                <p className="text-[0.7rem]" style={{ color: '#4A6080' }}>
+                <p className="text-[0.7rem] text-marea-muted">
                   Si lo dejas vacío, te avisamos con cualquier bajada.
                 </p>
               </div>
               {status === 'error' && (
-                <p className="text-xs" style={{ color: '#EF4444' }}>{message}</p>
+                <p className="text-xs text-red-600">{message}</p>
               )}
               <Button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full h-10 font-semibold rounded-xl glow-cta"
-                style={{ background: '#00D4FF', color: '#0B1120', boxShadow: '0 0 12px rgba(0,212,255,0.3)' }}
+                className="h-10 w-full rounded-xl bg-marea-action font-semibold text-white hover:bg-[#0B5E75]"
               >
                 {status === 'loading' ? 'Activando...' : 'Activar alerta'}
               </Button>

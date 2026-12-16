@@ -24,9 +24,9 @@ const TooltipContent = React.forwardRef<
         className
       )}
       style={{
-        background: '#1A2535',
-        color: '#E8F0FE',
-        border: '1px solid #1E3A5F',
+        background: '#0F1B2D',
+        color: '#F4F1E9',
+        border: '1px solid rgba(244,241,233,0.15)',
       }}
       {...props}
     />

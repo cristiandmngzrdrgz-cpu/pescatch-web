@@ -277,7 +277,7 @@ export default async function HomePage() {
               />
               <div className="grid grid-cols-1 gap-4">
                 {groupedFeatured.map((group) => (
-                  <ProductCard key={group.productId || group.slug} group={group} variant="light" />
+                  <ProductCard key={group.productId || group.slug} group={group} />
                 ))}
               </div>
             </div>
@@ -423,7 +423,7 @@ export default async function HomePage() {
             />
             <div className="grid grid-cols-1 gap-4">
               {groupedLatest.slice(0, 4).map((group) => (
-                <ProductCard key={group.productId || group.slug} group={group} variant="light" />
+                <ProductCard key={group.productId || group.slug} group={group} />
               ))}
             </div>
           </div>

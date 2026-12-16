@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { formatPrice } from '@/lib/utils'
 import { buildAmazonUrl } from '@/lib/amazon-affiliate'
 import { trackDealClick } from '@/lib/analytics'
-import { Clock, Store, Truck, ChevronUp, Fish, Star, ShoppingCart, ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react'
+import { Clock, Store, Truck, ChevronUp, Fish, Star, ShoppingCart, ArrowRight, CheckCircle2 } from 'lucide-react'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { CATEGORIES, STORES } from '@/types'
 import type { Deal } from '@/types'
@@ -46,6 +46,8 @@ export function DealCard({ deal, bestPriceStore, storeCount }: DealCardProps) {
   const hasImage = Boolean(deal.imageUrl) && !imgError
   const storeMeta = STORES.find(s => s.id === deal.store.id || s.name === deal.store.name)
   const label = storeMeta?.name || storeLabel[deal.store.id] || deal.store.name
+  const hasDiscount = deal.discountPercent > 0 && deal.originalPrice > deal.salePrice
+  const isAmazing = deal.discountPercent >= 50
 
   const clickId = generateClickId()
   const baseHref = deal.store.id === 'amazon' ? buildAmazonUrl(deal.affiliateUrl) : deal.affiliateUrl
@@ -60,16 +62,9 @@ export function DealCard({ deal, bestPriceStore, storeCount }: DealCardProps) {
   }
 
   return (
-    <article
-      className="group rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(0,212,255,0.5)] hover:shadow-[0_0_25px_rgba(0,212,255,0.2),0_8px_32px_rgba(0,0,0,0.4)]"
-      style={{
-        background: '#0B1120',
-        border: '1px solid #1E3A5F',
-      }}
-    >
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-marea-border bg-marea-paper transition-all duration-300 hover:-translate-y-1 hover:border-marea-action/40 hover:shadow-[0_10px_30px_rgba(11,26,48,0.08)]">
       <Link href={`/deals/${deal.slug}`}>
-        <div className="relative h-48 flex items-center justify-center overflow-hidden"
-          style={{ background: 'linear-gradient(135deg, #1A2535, rgba(0,212,255,0.05))' }}>
+        <div className="relative flex h-48 items-center justify-center overflow-hidden bg-marea-img-bg">
           {hasImage ? (
             <Image
               src={deal.imageUrl}
@@ -77,63 +72,38 @@ export function DealCard({ deal, bestPriceStore, storeCount }: DealCardProps) {
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               onError={() => setImgError(true)}
-              className="object-cover group-hover:scale-105 transition-transform duration-500"
+              className="object-contain p-4 mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
-            <div className="flex flex-col items-center gap-2 opacity-40">
-              <Fish className="h-10 w-10" style={{ color: '#00D4FF' }} />
-              <span className="text-xs font-medium" style={{ color: '#4A6080' }}>Sin imagen</span>
+            <div className="flex flex-col items-center gap-2">
+              <Fish className="h-10 w-10 text-marea-border" />
+              <span className="text-xs font-medium text-marea-muted">Sin imagen</span>
             </div>
           )}
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-            style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.2), transparent 40%)' }} />
-          <div className="absolute top-3 right-3 flex flex-col gap-1.5 items-end">
-            {/* Verified badge - show for AliExpress deals (manually verified prices) */}
+          <div className="absolute right-3 top-3 flex flex-col items-end gap-1.5">
             {deal.store.id === 'aliexpress' && (
-              <span className="inline-flex items-center gap-1 text-[0.6rem] font-bold px-2 py-1 rounded-full"
-                style={{
-                  background: 'rgba(38,222,129,0.15)',
-                  backdropFilter: 'blur(8px)',
-                  border: '1px solid rgba(38,222,129,0.4)',
-                  color: '#26DE81',
-                }}>
+              <span className="inline-flex items-center gap-1 rounded-full border border-marea-success/25 bg-white/95 px-2 py-1 text-[0.6rem] font-bold text-marea-success">
                 <CheckCircle2 className="h-2.5 w-2.5" />
                 Verificado
               </span>
             )}
             {showBestPrice && isBestPrice && (
-              <span className="inline-flex items-center gap-1 text-[0.6rem] font-bold px-2 py-1 rounded-full"
-                style={{
-                  background: 'rgba(0,212,255,0.2)',
-                  backdropFilter: 'blur(8px)',
-                  border: '1px solid rgba(0,212,255,0.5)',
-                  color: '#00D4FF',
-                }}>
+              <span className="inline-flex items-center gap-1 rounded-full border border-marea-action/25 bg-white/95 px-2 py-1 text-[0.6rem] font-bold text-marea-action">
                 <Store className="h-2.5 w-2.5" />
                 Mejor Precio
               </span>
             )}
-            {deal.discountPercent > 0 && (
-              <span className="inline-block font-extrabold text-xs px-2.5 py-1.5 rounded-full transition-all duration-300"
-                style={deal.discountPercent >= 50
-                  ? { background: '#FF4757', color: '#FFFFFF', boxShadow: '0 0 12px rgba(255,71,87,0.3)' }
-                  : { background: '#FFB800', color: '#0B1120', boxShadow: '0 0 12px rgba(255,184,0,0.25)' }
-                }>
+            {hasDiscount && (
+              <span className={`inline-block rounded-md px-2.5 py-1 font-display text-xs font-bold text-white ${isAmazing ? 'bg-marea-discount' : 'bg-marea-discount/90'}`}>
                 -{deal.discountPercent}%
               </span>
             )}
           </div>
           {deal.stockStatus === 'limited' && (
-            <div className="absolute top-3 left-3">
+            <div className="absolute left-3 top-3">
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <span className="inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full"
-                    style={{
-                      background: 'rgba(255,159,67,0.15)',
-                      backdropFilter: 'blur(8px)',
-                      border: '1px solid rgba(255,159,67,0.3)',
-                      color: '#FF9F43',
-                    }}>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#B45309]/25 bg-white/95 px-2 py-1 text-xs font-medium text-[#B45309]">
                     <Clock className="h-3 w-3" />
                     Stock limitado
                   </span>
@@ -143,40 +113,33 @@ export function DealCard({ deal, bestPriceStore, storeCount }: DealCardProps) {
             </div>
           )}
           {deal.stockStatus === 'out_of_stock' && (
-            <div className="absolute top-3 left-3">
-              <span className="inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full"
-                style={{
-                  background: 'rgba(255,71,87,0.15)',
-                  backdropFilter: 'blur(8px)',
-                  border: '1px solid rgba(255,71,87,0.3)',
-                  color: '#FF4757',
-                }}>
+            <div className="absolute left-3 top-3">
+              <span className="inline-flex items-center gap-1 rounded-full border border-red-700/20 bg-white/95 px-2 py-1 text-xs font-medium text-red-700">
                 Sin stock
               </span>
             </div>
           )}
         </div>
         <div className="p-5">
-          <div className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider mb-1.5" style={{ color: '#00D4FF' }}>
+          <div className="mb-1.5 flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-marea-action">
             {CATEGORIES.find(c => c.id === deal.category)?.name || deal.category}
           </div>
-          <div className="flex items-center gap-1 text-xs mb-2" style={{ color: '#4A6080' }}>
+          <div className="mb-2 flex items-center gap-1 text-xs text-marea-muted">
             <a
               href={baseHref}
               target="_blank"
               rel="nofollow sponsored"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 hover:text-[#00D4FF] transition-colors duration-200"
+              className="inline-flex items-center gap-1 transition-colors duration-200 hover:text-marea-action"
             >
               <Store className="h-3 w-3" />
               <span>{deal.store.name}</span>
             </a>
             {deal.brand && (
               <>
-                <span className="mx-0.5" style={{ color: '#1E3A5F' }}>·</span>
+                <span className="mx-0.5 text-marea-border">·</span>
                 <Link href={`/marca/${deal.brand.toLowerCase().replace(/\s+/g, '-')}`}
-                  className="hover:text-[#00D4FF] transition-colors duration-200 font-medium"
-                  style={{ color: '#8BA3C7' }}
+                  className="font-medium text-marea-muted transition-colors duration-200 hover:text-marea-action"
                   onClick={(e) => e.stopPropagation()}>
                   {deal.brand}
                 </Link>
@@ -184,30 +147,31 @@ export function DealCard({ deal, bestPriceStore, storeCount }: DealCardProps) {
             )}
             {showBestPrice && !isBestPrice && bestPriceStore && (
               <>
-                <span className="mx-0.5" style={{ color: '#1E3A5F' }}>·</span>
-                <span style={{ color: '#FFB800' }}>Más barato en {bestPriceStore}</span>
+                <span className="mx-0.5 text-marea-border">·</span>
+                <span className="font-medium text-marea-success">Más barato en {bestPriceStore}</span>
               </>
             )}
           </div>
-          <h3 className="font-semibold text-sm leading-snug line-clamp-2 transition-colors duration-300 group-hover:text-[#00D4FF]"
-            style={{ color: '#E8F0FE' }}>
+          <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-marea-ink transition-colors duration-300 group-hover:text-marea-action">
             {deal.title}
           </h3>
           {deal.rating && (
-            <div className="flex items-center gap-1 mt-2">
-              <Star className="h-3.5 w-3.5" style={{ color: '#FFB800', fill: '#FFB800' }} />
-              <span className="text-xs font-medium" style={{ color: '#8BA3C7' }}>
+            <div className="mt-2 flex items-center gap-1">
+              <Star className="h-3.5 w-3.5 fill-[#B45309] text-[#B45309]" />
+              <span className="text-xs font-medium text-marea-muted">
                 {deal.rating}{deal.reviewCount ? ` · ${deal.reviewCount} valoraciones` : ''}
               </span>
             </div>
           )}
           <div className="mt-4 flex items-baseline gap-2.5">
-            <span className="text-2xl font-bold tracking-tight" style={{ color: '#FFB800', textShadow: '0 0 10px rgba(255,184,0,0.1)' }}>
+            <span className="font-display text-2xl font-bold tracking-tight text-marea-ink">
               {formatPrice(deal.salePrice)}
             </span>
-            <span className="text-sm line-through" style={{ color: '#4A6080' }}>
-              {formatPrice(deal.originalPrice)}
-            </span>
+            {hasDiscount && (
+              <span className="text-sm text-marea-muted line-through">
+                {formatPrice(deal.originalPrice)}
+              </span>
+            )}
           </div>
         </div>
       </Link>
@@ -219,29 +183,25 @@ export function DealCard({ deal, bestPriceStore, storeCount }: DealCardProps) {
           target="_blank"
           rel="nofollow sponsored"
           onClick={handleClick}
-          className="flex items-center justify-center gap-2 w-full h-12 font-bold text-sm rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-95 group"
-          style={{
-            background: 'linear-gradient(135deg, #00D4FF, #0099CC)',
-            color: '#0B1120',
-            boxShadow: '0 4px 20px rgba(0,212,255,0.4), 0 0 40px rgba(0,212,255,0.15)',
-          }}>
-          <ShoppingCart className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-marea-action text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#0B5E75] active:scale-[0.98]"
+        >
+          <ShoppingCart className="h-5 w-5" />
           <span className="flex-1 text-left">
             Ver oferta en {label}
           </span>
-          <span className="font-extrabold text-lg bg-black/10 px-3 py-1 rounded-full">
+          <span className="rounded-full bg-white/15 px-3 py-1 font-display text-base font-bold">
             {formatPrice(deal.salePrice)}
           </span>
-          <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+          <ArrowRight className="h-5 w-5" />
         </a>
-        <div className="mt-2 flex items-center justify-between text-xs" style={{ color: '#4A6080' }}>
+        <div className="mt-2 flex items-center justify-between text-xs text-marea-muted">
           <div className="flex items-center gap-1">
             <Truck className="h-3 w-3" />
             <span>{deal.shippingCost === 0 ? 'Envío gratis' : `Envío: ${formatPrice(deal.shippingCost)}`}</span>
           </div>
           <div className="flex items-center gap-1">
-            <ChevronUp className="h-3 w-3" style={{ color: '#26DE81' }} />
-            <span style={{ color: deal.stockStatus === 'in_stock' ? '#26DE81' : deal.stockStatus === 'limited' ? '#FF9F43' : '#FF4757' }}>
+            <ChevronUp className={`h-3 w-3 ${deal.stockStatus === 'in_stock' ? 'text-marea-success' : deal.stockStatus === 'limited' ? 'text-[#B45309]' : 'text-red-700'}`} />
+            <span className={deal.stockStatus === 'in_stock' ? 'text-marea-success' : deal.stockStatus === 'limited' ? 'text-[#B45309]' : 'text-red-700'}>
               {deal.stockStatus === 'in_stock' ? 'En stock' : deal.stockStatus === 'limited' ? `Quedan ${deal.stockCount}` : 'Agotado'}
             </span>
           </div>

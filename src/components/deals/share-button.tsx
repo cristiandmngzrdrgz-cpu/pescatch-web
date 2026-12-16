@@ -19,10 +19,9 @@ export function ShareButton({ url, title }: { url: string; title: string }) {
       variant="outline"
       size="sm"
       onClick={handleShare}
-      className="flex-1 h-11 rounded-xl transition-all duration-200 hover:border-[#00D4FF]/40"
-      style={{ border: '1px solid #1E3A5F', color: '#8BA3C7', background: '#111827' }}
+      className="h-11 flex-1 rounded-xl border-marea-border bg-marea-paper text-marea-ink transition-colors duration-200 hover:border-marea-action/50 hover:text-marea-action"
     >
-      <Share2 className="h-4 w-4 mr-1.5" />
+      <Share2 className="mr-1.5 h-4 w-4" />
       Compartir
     </Button>
   )

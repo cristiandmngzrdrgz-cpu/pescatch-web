@@ -43,15 +43,10 @@ export function FavoriteButton({ dealId }: FavoriteButtonProps) {
     <Button
       variant="outline"
       size="sm"
-      className="flex-1 h-11 rounded-xl"
-      style={{
-        borderColor: active ? '#EF4444' : '#1E3A5F',
-        color: active ? '#EF4444' : '#8BA3C7',
-        background: active ? 'rgba(239,68,68,0.1)' : 'transparent',
-      }}
+      className={`h-11 flex-1 rounded-xl ${active ? 'border-red-500 bg-red-50 text-red-600' : 'border-marea-border bg-marea-paper text-marea-ink hover:border-red-300 hover:text-red-600'}`}
       onClick={() => toggle(dealId)}
     >
-      <Heart className={`h-4 w-4 mr-1.5 ${active ? 'fill-[#EF4444]' : ''}`} />
+      <Heart className={`mr-1.5 h-4 w-4 ${active ? 'fill-red-600' : ''}`} />
       {active ? 'Guardado' : 'Favorito'}
     </Button>
   )

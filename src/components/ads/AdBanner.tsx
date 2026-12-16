@@ -79,8 +79,8 @@ export function AdBanner({ slot, format = 'auto', className = '', requireConsent
     if (process.env.NODE_ENV === 'production') return null
     return (
       <div
-        className={`flex items-center justify-center rounded-xl border border-dashed text-xs ${className}`}
-        style={{ background: '#111827', borderColor: '#1E3A5F', color: '#8BA3C7', minHeight: format === 'horizontal' ? 90 : 250 }}
+        className={`flex items-center justify-center rounded-xl border border-dashed border-marea-border bg-marea-paper text-xs text-marea-muted ${className}`}
+        style={{ minHeight: format === 'horizontal' ? 90 : 250 }}
       >
         <span className="px-4 py-6 text-center">
           Espacio publicitario {slot ? `· slot ${slot}` : '· configura NEXT_PUBLIC_ADSENSE_CLIENT y slot'}
@@ -93,8 +93,8 @@ export function AdBanner({ slot, format = 'auto', className = '', requireConsent
   if (consented === null) {
     return (
       <div
-        className={`rounded-xl ${className}`}
-        style={{ background: '#111827', border: '1px solid #1E3A5F', minHeight: format === 'horizontal' ? 90 : 250 }}
+        className={`rounded-xl border border-marea-border bg-marea-paper ${className}`}
+        style={{ minHeight: format === 'horizontal' ? 90 : 250 }}
       />
     )
   }
@@ -104,8 +104,8 @@ export function AdBanner({ slot, format = 'auto', className = '', requireConsent
   }
 
   return (
-    <div ref={ref} className={`overflow-hidden rounded-xl ${className}`} style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-      <div className="px-3 pt-2 text-[10px] uppercase tracking-widest" style={{ color: '#4A6080' }}>
+    <div ref={ref} className={`overflow-hidden rounded-xl border border-marea-border bg-marea-paper ${className}`}>
+      <div className="px-3 pt-2 text-[10px] uppercase tracking-widest text-marea-muted">
         Publicidad
       </div>
       <ins

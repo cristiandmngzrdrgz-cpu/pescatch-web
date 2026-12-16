@@ -7,16 +7,16 @@ interface BreadcrumbItem {
 
 export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
   return (
-    <nav aria-label="Ruta de navegación" className="flex items-center gap-2 text-sm mb-6" style={{ color: '#4A6080' }}>
+    <nav aria-label="Ruta de navegación" className="mb-6 flex items-center gap-2 text-sm text-marea-muted">
       {items.map((item, i) => (
         <span key={i} className="flex items-center gap-2">
-          {i > 0 && <span style={{ color: '#1E3A5F' }}>/</span>}
+          {i > 0 && <span className="text-marea-border">/</span>}
           {item.href ? (
-            <Link href={item.href} className="hover:text-[#00D4FF] transition-colors">
+            <Link href={item.href} className="transition-colors hover:text-marea-action">
               {item.label}
             </Link>
           ) : (
-            <span style={{ color: '#E8F0FE' }}>{item.label}</span>
+            <span className="text-marea-ink">{item.label}</span>
           )}
         </span>
       ))}

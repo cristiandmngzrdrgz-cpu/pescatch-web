@@ -55,40 +55,30 @@ export function VoteButtons({ dealId, initialUp, initialDown }: VoteButtonsProps
 
   return (
     <div className="flex items-center gap-1">
-      <div className="text-sm mr-2" style={{ color: '#8BA3C7' }}>útil?</div>
+      <div className="mr-2 text-sm text-marea-muted">útil?</div>
       <Button
         variant="ghost"
         size="sm"
-        className={`h-10 w-10 p-0 rounded-xl border ${vote === 'up' ? 'text-green-400' : ''}`}
-        style={{
-          borderColor: vote === 'up' ? '#26DE81' : '#1E3A5F',
-          background: vote === 'up' ? 'rgba(38,222,129,0.1)' : 'transparent',
-          color: vote === 'up' ? '#26DE81' : '#4A6080',
-        }}
+        className={`h-10 w-10 rounded-xl border p-0 ${vote === 'up' ? 'border-marea-success bg-marea-success/10 text-marea-success' : 'border-marea-border text-marea-muted hover:text-marea-ink'}`}
         onClick={() => handleVote('up')}
         title="útil"
       >
         <ChevronUp className="h-5 w-5" />
       </Button>
-      <span className="font-bold text-sm w-6 text-center tabular-nums" style={{ color: '#E8F0FE' }}>{upCount}</span>
+      <span className="w-6 text-center text-sm font-bold tabular-nums text-marea-ink">{upCount}</span>
 
       <Button
         variant="ghost"
         size="sm"
-        className={`h-10 w-10 p-0 rounded-xl border ml-2 ${vote === 'down' ? 'text-red-400' : ''}`}
-        style={{
-          borderColor: vote === 'down' ? '#EF4444' : '#1E3A5F',
-          background: vote === 'down' ? 'rgba(239,68,68,0.1)' : 'transparent',
-          color: vote === 'down' ? '#EF4444' : '#4A6080',
-        }}
+        className={`ml-2 h-10 w-10 rounded-xl border p-0 ${vote === 'down' ? 'border-red-500 bg-red-50 text-red-600' : 'border-marea-border text-marea-muted hover:text-marea-ink'}`}
         onClick={() => handleVote('down')}
         title="No útil"
       >
         <ChevronDown className="h-5 w-5" />
       </Button>
-      <span className="font-bold text-sm w-6 text-center tabular-nums" style={{ color: '#E8F0FE' }}>{downCount}</span>
+      <span className="w-6 text-center text-sm font-bold tabular-nums text-marea-ink">{downCount}</span>
 
-      {vote && <span className="text-xs font-medium ml-2" style={{ color: '#00D4FF' }}>Gracias!</span>}
+      {vote && <span className="ml-2 text-xs font-medium text-marea-action">Gracias!</span>}
     </div>
   )
 }

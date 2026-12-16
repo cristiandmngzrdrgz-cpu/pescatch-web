@@ -39,16 +39,16 @@ export function PriceRangeSlider({ min, max, step = 5, basePath = '/search' }: P
 
   return (
     <div className="w-full max-w-xs">
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-xs font-medium" style={{ color: '#8BA3C7' }}>
+      <div className="mb-2 flex items-center justify-between">
+        <span className="text-xs font-medium text-marea-muted">
           {value[0]}€
         </span>
-        <span className="text-xs font-medium" style={{ color: '#8BA3C7' }}>
+        <span className="text-xs font-medium text-marea-muted">
           {value[1]}€
         </span>
       </div>
       <Slider.Root
-        className="relative flex items-center select-none touch-none w-full h-5"
+        className="relative flex h-5 w-full touch-none select-none items-center"
         value={value}
         onValueChange={(v) => setValue([v[0], v[1]])}
         onValueCommit={handleValueCommit}
@@ -57,28 +57,20 @@ export function PriceRangeSlider({ min, max, step = 5, basePath = '/search' }: P
         step={step}
         minStepsBetweenThumbs={1}
       >
-        <Slider.Track
-          className="relative grow rounded-full h-1.5"
-          style={{ background: '#1E3A5F' }}
-        >
-          <Slider.Range
-            className="absolute rounded-full h-full"
-            style={{ background: '#00D4FF' }}
-          />
+        <Slider.Track className="relative h-1.5 grow rounded-full bg-marea-border">
+          <Slider.Range className="absolute h-full rounded-full bg-marea-action" />
         </Slider.Track>
         <Slider.Thumb
-          className="block w-4 h-4 rounded-full shadow-md transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#00D4FF]/50"
-          style={{ background: '#00D4FF', boxShadow: '0 0 10px rgba(0,212,255,0.4)' }}
+          className="block h-4 w-4 rounded-full bg-marea-action shadow-md transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-marea-action/40"
           aria-label="Precio mínimo"
         />
         <Slider.Thumb
-          className="block w-4 h-4 rounded-full shadow-md transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#00D4FF]/50"
-          style={{ background: '#00D4FF', boxShadow: '0 0 10px rgba(0,212,255,0.4)' }}
+          className="block h-4 w-4 rounded-full bg-marea-action shadow-md transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-marea-action/40"
           aria-label="Precio máximo"
         />
       </Slider.Root>
       {isPending && (
-        <div className="text-xs mt-1 text-center" style={{ color: '#00D4FF' }}>
+        <div className="mt-1 text-center text-xs text-marea-action">
           Actualizando...
         </div>
       )}

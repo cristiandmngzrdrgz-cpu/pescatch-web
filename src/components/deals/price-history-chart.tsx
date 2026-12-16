@@ -9,7 +9,7 @@ interface PriceHistoryChartProps {
 
 export function PriceHistoryChart({ history }: PriceHistoryChartProps) {
   if (history.length < 2) {
-    return <p className="text-sm" style={{ color: '#4A6080' }}>No hay suficientes datos históricos.</p>
+    return <p className="text-sm text-marea-muted">No hay suficientes datos históricos.</p>
   }
 
   const sorted = [...history].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
@@ -38,17 +38,17 @@ export function PriceHistoryChart({ history }: PriceHistoryChartProps) {
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-2 text-sm">
-        <span className={`font-semibold ${isDown ? 'text-green-400' : 'text-red-400'}`}>
+        <span className={`font-semibold ${isDown ? 'text-marea-success' : 'text-red-600'}`}>
           {isDown ? '▼' : '▲'} {formatPrice(Math.abs(priceChange))}
         </span>
-        <span className="text-xs" style={{ color: '#4A6080' }}>desde {formatDateShort(sorted[0].date)}</span>
+        <span className="text-xs text-marea-muted">desde {formatDateShort(sorted[0].date)}</span>
       </div>
-      <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox={`0 0 ${width} ${height}`} className="h-auto w-full" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="p-gradient" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#00D4FF" stopOpacity="0.18" />
-            <stop offset="50%" stopColor="#00D4FF" stopOpacity="0.06" />
-            <stop offset="100%" stopColor="#00D4FF" stopOpacity="0.01" />
+            <stop offset="0%" stopColor="#0E7490" stopOpacity="0.18" />
+            <stop offset="50%" stopColor="#0E7490" stopOpacity="0.06" />
+            <stop offset="100%" stopColor="#0E7490" stopOpacity="0.01" />
           </linearGradient>
         </defs>
 
@@ -59,7 +59,7 @@ export function PriceHistoryChart({ history }: PriceHistoryChartProps) {
         <polyline
           points={points}
           fill="none"
-          stroke="#00D4FF"
+          stroke="#0E7490"
           strokeWidth="2"
           strokeLinejoin="round"
           strokeLinecap="round"
@@ -70,7 +70,7 @@ export function PriceHistoryChart({ history }: PriceHistoryChartProps) {
             cx={xScale(i)}
             cy={yScale(sorted[i].price)}
             r="4"
-            fill="#00D4FF"
+            fill="#0E7490"
             style={{ transition: 'r 0.2s' }}
             onMouseEnter={(e) => { e.currentTarget.setAttribute('r', '6') }}
             onMouseLeave={(e) => { e.currentTarget.setAttribute('r', '4') }}
@@ -84,7 +84,7 @@ export function PriceHistoryChart({ history }: PriceHistoryChartProps) {
             y={yScale(price) + 4}
             textAnchor="end"
             className="text-[10px]"
-            fill="#4A6080"
+            fill="#5B6B7C"
           >
             {formatPrice(price)}
           </text>
@@ -97,7 +97,7 @@ export function PriceHistoryChart({ history }: PriceHistoryChartProps) {
             y={height - 5}
             textAnchor="middle"
             className="text-[10px]"
-            fill="#4A6080"
+            fill="#5B6B7C"
           >
             {formatDateShort(sorted[i].date)}
           </text>
