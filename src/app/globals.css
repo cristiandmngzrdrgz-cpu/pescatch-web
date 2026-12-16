@@ -79,8 +79,10 @@
 }
 
 :root {
-  --background: #0F1A2E;
-  --foreground: #E8F0FE;
+  --background: #F4F1E9;
+  --foreground: #0B1A30;
+  --ui-border: #E3DED2;
+  --ui-focus: rgba(14, 116, 144, 0.45);
 }
 
 body {
@@ -91,8 +93,16 @@ body {
 
 @layer base {
   * {
-    border-color: #1E3A5F;
+    border-color: var(--ui-border);
   }
+}
+
+/* El panel de administración conserva su tema oscuro dentro del layout claro. */
+.admin-theme {
+  --ui-border: #1E3A5F;
+  --ui-focus: rgba(0, 212, 255, 0.4);
+  color-scheme: dark;
+  color: #E8F0FE;
 }
 
 /* === Mission Control Glow & Effects === */
@@ -171,20 +181,20 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B1120;
+  background: #F4F1E9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1E3A5F;
+  background: #C9C2B2;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #00D4FF;
+  background: #0E7490;
 }
 
 /* Selection */
 ::selection {
-  background: rgba(0,212,255,0.25);
-  color: #E8F0FE;
+  background: rgba(14, 116, 144, 0.2);
+  color: #0B1A30;
 }
 
 /* Focus ring glow */
@@ -193,7 +203,7 @@ textarea:focus-visible,
 select:focus-visible,
 button:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(0,212,255,0.4);
+  box-shadow: 0 0 0 2px var(--ui-focus);
 }
 
 /* Hide scrollbar for scrollable sections but keep functionality */

@@ -24,7 +24,7 @@ export default async function AdminLayout({
 
   return (
     <>
-    <div className="flex min-h-[calc(100vh-68px)]" style={{ background: '#0B1120' }}>
+    <div className="admin-theme flex min-h-[calc(100vh-68px)]" style={{ background: '#0B1120' }}>
       <AdminSidebar />
 
       <div className="flex-1 overflow-auto">

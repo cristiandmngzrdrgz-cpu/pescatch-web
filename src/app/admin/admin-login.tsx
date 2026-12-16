@@ -40,7 +40,7 @@ export function AdminLogin() {
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen" style={{ background: '#0B1120' }}>
+    <div className="admin-theme flex items-center justify-center min-h-screen" style={{ background: '#0B1120' }}>
       <form onSubmit={handleSubmit} className="w-full max-w-sm rounded-2xl p-8 text-center" style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
         <div className="w-14 h-14 mx-auto mb-5 rounded-2xl flex items-center justify-center" style={{ background: '#1A2535' }}>
           <Lock className="h-7 w-7" style={{ color: '#00D4FF' }} />

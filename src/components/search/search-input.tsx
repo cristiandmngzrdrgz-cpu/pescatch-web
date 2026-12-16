@@ -44,20 +44,15 @@ export function SearchInput({ className = '' }: { className?: string }) {
 
   return (
     <form onSubmit={handleSubmit} className={`relative ${className}`}>
-      <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" style={{ color: '#4A6080' }} />
+      <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-marea-muted" />
       <Input
         placeholder="Buscar chollos..."
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        className="pl-9 pr-8 h-9 text-sm rounded-lg transition-all duration-200"
-        style={{
-          background: 'rgba(255,255,255,0.05)',
-          border: '1px solid rgba(30,58,95,0.5)',
-          color: '#E8F0FE',
-        }}
+        className="pl-9 pr-8 h-9 text-sm rounded-lg border border-marea-border bg-marea-paper text-marea-ink transition-all duration-200 placeholder:text-marea-muted"
       />
       {isPending && (
-        <Loader2 className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin" style={{ color: '#00D4FF' }} />
+        <Loader2 className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-marea-action" />
       )}
     </form>
   )

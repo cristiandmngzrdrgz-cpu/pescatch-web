@@ -107,7 +107,7 @@ export default function RootLayout({
           />
         ) : null}
       </head>
-      <body className="min-h-full flex flex-col" style={{ background: 'var(--background)', color: '#E8F0FE' }}>
+      <body className="min-h-full flex flex-col bg-marea-bone text-marea-ink">
         <Providers>
           <Navbar />
           <main className="flex-1">{children}</main>

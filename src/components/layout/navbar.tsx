@@ -10,15 +10,10 @@ import { Input } from '@/components/ui/input'
 function SearchFallback({ className = '' }: { className?: string }) {
   return (
     <div className={`relative ${className}`}>
-      <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" style={{ color: '#4A6080' }} />
+      <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-marea-muted" />
       <Input
         placeholder="Buscar chollos..."
-        className="pl-9 h-9 text-sm rounded-lg"
-        style={{
-          background: 'rgba(255,255,255,0.05)',
-          border: '1px solid rgba(30,58,95,0.5)',
-          color: '#E8F0FE',
-        }}
+        className="pl-9 h-9 text-sm rounded-lg border border-marea-border bg-marea-paper text-marea-ink placeholder:text-marea-muted"
       />
     </div>
   )
@@ -29,52 +24,44 @@ export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 w-full" style={{
-      background: 'rgba(10,19,38,0.92)',
-      backdropFilter: 'blur(24px)',
-      WebkitBackdropFilter: 'blur(24px)',
-      borderBottom: '1px solid rgba(30,58,95,0.5)',
-      boxShadow: '0 1px 20px rgba(0,0,0,0.3)',
-    }}>
+    <header className="sticky top-0 z-50 w-full border-b border-marea-bone/10 bg-marea-navy/95 backdrop-blur-xl">
       <div className="mx-auto flex h-[68px] max-w-7xl items-center gap-4 px-4">
         <button
-          className="lg:hidden hover:scale-105 transition-transform"
-          style={{ color: '#8BA3C7' }}
+          className="text-marea-bone/75 transition-colors hover:text-marea-bone lg:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Menú"
         >
           {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
 
-        <Link href="/" className="flex items-center gap-2.5 no-underline group">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:shadow-[0_0_15px_rgba(0,212,255,0.3)]"
-            style={{ background: 'linear-gradient(135deg, #00D4FF, #1A2535)' }}>
-            <Fish className="h-4.5 w-4.5" style={{ color: '#FFFFFF' }} />
-          </div>
-          <span className="font-extrabold text-xl tracking-tight" style={{ color: '#E8F0FE' }}>PesCatch</span>
+        <Link href="/" className="group flex items-center gap-2.5 no-underline">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-marea-bone transition-colors group-hover:bg-white">
+            <Fish className="h-4 w-4 text-marea-navy" />
+          </span>
+          <span className="font-display text-2xl font-bold tracking-tight text-marea-bone">PesCatch</span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-6 ml-8">
+        <nav className="ml-8 hidden items-center gap-6 lg:flex">
           {CATEGORIES.map((cat) => (
-            <div key={cat.id} className="relative group">
-              <Link href={`/categories/${cat.slug}`}
-                className="flex items-center gap-1 text-[0.925rem] font-medium transition-all duration-200 hover:text-[#00D4FF] py-1"
-                style={{ color: '#8BA3C7' }}>
+            <div key={cat.id} className="group relative">
+              <Link
+                href={`/categories/${cat.slug}`}
+                className="flex items-center gap-1 py-1 text-[0.925rem] font-medium text-marea-bone/70 transition-colors duration-200 hover:text-marea-bone"
+              >
                 {cat.name}
-                {cat.subcategories.length > 0 && <ChevronDown className="h-3 w-3 opacity-60 group-hover:rotate-180 transition-transform" />}
+                {cat.subcategories.length > 0 && (
+                  <ChevronDown className="h-3 w-3 opacity-60 transition-transform group-hover:rotate-180" />
+                )}
               </Link>
               {cat.subcategories.length > 0 && (
-                <div className="absolute top-full left-0 hidden group-hover:block group-focus-within:block pt-2 z-50">
-                  <div className="rounded-xl p-2 shadow-2xl min-w-[200px]" style={{
-                    background: 'rgba(17,24,39,0.96)',
-                    backdropFilter: 'blur(20px)',
-                    border: '1px solid rgba(30,58,95,0.6)',
-                    boxShadow: '0 8px 32px rgba(0,0,0,0.4), 0 0 15px rgba(0,212,255,0.1)',
-                  }}>
+                <div className="absolute left-0 top-full z-50 hidden pt-2 group-focus-within:block group-hover:block">
+                  <div className="min-w-[200px] rounded-xl border border-marea-border bg-marea-paper p-2 shadow-[0_12px_32px_rgba(11,26,48,0.16)]">
                     {cat.subcategories.map((sub) => (
-                      <Link key={sub.id} href={`/categories/${cat.slug}/${sub.slug}`}
-                        className="block px-3 py-2 text-sm rounded-lg transition-all duration-200 hover:translate-x-1 hover:text-[#00D4FF] hover:bg-[rgba(0,212,255,0.08)]"
-                        style={{ color: '#8BA3C7' }}>
+                      <Link
+                        key={sub.id}
+                        href={`/categories/${cat.slug}/${sub.slug}`}
+                        className="block rounded-lg px-3 py-2 text-sm text-marea-ink/80 transition-colors duration-200 hover:bg-marea-action/5 hover:text-marea-action"
+                      >
                         {sub.name}
                       </Link>
                     ))}
@@ -83,19 +70,23 @@ export function Navbar() {
               )}
             </div>
           ))}
-          <Link href="/blog" className="text-[0.925rem] font-medium transition-colors duration-200 hover:text-[#00D4FF]"
-            style={{ color: '#8BA3C7' }}>
+          <Link
+            href="/blog"
+            className="text-[0.925rem] font-medium text-marea-bone/70 transition-colors duration-200 hover:text-marea-bone"
+          >
             Blog
           </Link>
-          <Link href="/top-chollos"
-            className="flex items-center gap-1 text-[0.925rem] font-medium transition-colors duration-200 hover:text-[#FFB800]"
-            style={{ color: '#8BA3C7' }}>
+          <Link
+            href="/top-chollos"
+            className="flex items-center gap-1 text-[0.925rem] font-medium text-marea-bone/70 transition-colors duration-200 hover:text-marea-bone"
+          >
             <Zap className="h-3.5 w-3.5" />
             Top Chollos
           </Link>
-          <Link href="/"
-            className="flex items-center gap-1 text-[0.925rem] font-medium transition-colors duration-200 hover:text-[#FFB800]"
-            style={{ color: '#8BA3C7' }}>
+          <Link
+            href="/marcas"
+            className="flex items-center gap-1 text-[0.925rem] font-medium text-marea-bone/70 transition-colors duration-200 hover:text-marea-bone"
+          >
             <Tag className="h-3.5 w-3.5" />
             Marcas
           </Link>
@@ -110,8 +101,7 @@ export function Navbar() {
         </div>
 
         <button
-          className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-200"
-          style={{ border: '1px solid rgba(30,58,95,0.5)', background: 'rgba(255,255,255,0.04)', color: '#8BA3C7' }}
+          className="flex h-10 w-10 items-center justify-center rounded-lg border border-marea-bone/15 bg-marea-bone/5 text-marea-bone/75 transition-colors duration-200 hover:text-marea-bone md:hidden"
           onClick={() => setSearchOpen(!searchOpen)}
           aria-label="Buscar"
         >
@@ -120,21 +110,15 @@ export function Navbar() {
 
         <Link
           href="/favoritos"
-          className="hidden md:flex w-10 h-10 items-center justify-center rounded-lg transition-all duration-200 hover:bg-[rgba(239,68,68,0.1)]"
-          style={{ border: '1px solid rgba(30,58,95,0.5)', background: 'rgba(255,255,255,0.04)', color: '#8BA3C7' }}
+          className="hidden h-10 w-10 items-center justify-center rounded-lg border border-marea-bone/15 bg-marea-bone/5 text-marea-bone/75 transition-colors duration-200 hover:border-marea-discount/50 hover:text-marea-bone md:flex"
           aria-label="Favoritos"
         >
           <Heart className="h-5 w-5" />
         </Link>
-
       </div>
 
       {menuOpen && (
-        <div className="border-t lg:hidden" style={{
-          background: 'rgba(10,19,38,0.98)',
-          backdropFilter: 'blur(20px)',
-          borderColor: 'rgba(30,58,95,0.5)',
-        }}>
+        <div className="border-t border-marea-bone/10 bg-marea-navy lg:hidden">
           <div className="px-4 py-4">
             <Suspense fallback={<SearchFallback className="mb-4" />}>
               <SearchInput className="mb-4" />
@@ -150,22 +134,27 @@ export function Navbar() {
                 { href: '/blog', label: 'Blog' },
                 { href: '/top-chollos', label: 'Top Chollos' },
                 { href: '/chollos-hoy', label: 'Chollos de Hoy' },
+                { href: '/marcas', label: 'Marcas' },
                 { href: '/favoritos', label: 'Favoritos' },
                 { href: '/search', label: 'Buscar' },
               ].map((item, i) => (
                 <div key={i}>
-                    <Link href={item.href} className="block px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 hover:bg-[rgba(0,212,255,0.06)] hover:text-[#00D4FF]"
-                      style={{ color: '#8BA3C7' }}
-                      onClick={() => setMenuOpen(false)}>
+                  <Link
+                    href={item.href}
+                    className="block rounded-xl px-3 py-2.5 text-sm font-medium text-marea-bone/80 transition-colors duration-200 hover:bg-marea-bone/5 hover:text-marea-bone"
+                    onClick={() => setMenuOpen(false)}
+                  >
                     {item.label}
                   </Link>
                   {'subs' in item && item.subs && (
-                    <div className="ml-5 flex flex-col border-l border-[#1E3A5F] pl-3">
+                    <div className="ml-5 flex flex-col border-l border-marea-bone/15 pl-3">
                       {item.subs.map((sub) => (
-                        <Link key={sub.href} href={sub.href}
-                          className="block px-3 py-2 text-sm rounded-lg transition-all duration-200 hover:text-[#00D4FF]"
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          className="block rounded-lg px-3 py-2 text-sm text-marea-bone/55 transition-colors duration-200 hover:text-marea-bone"
                           onClick={() => setMenuOpen(false)}
-                          style={{ color: '#4A6080' }}>
+                        >
                           {sub.label}
                         </Link>
                       ))}

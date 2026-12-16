@@ -63,36 +63,31 @@ export function CookieConsent() {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 p-4">
-      <div
-        className="mx-auto max-w-3xl rounded-2xl p-4 shadow-xl"
-        style={{ background: '#111827', border: '1px solid #1E3A5F' }}
-      >
-        <p className="text-sm leading-relaxed" style={{ color: '#E8F0FE' }}>
+      <div className="mx-auto max-w-3xl rounded-2xl border border-marea-border bg-marea-paper p-4 shadow-[0_12px_32px_rgba(11,26,48,0.16)]">
+        <p className="text-sm leading-relaxed text-marea-ink">
           Usamos cookies propias y de terceros (incluido Google AdSense) para mostrar anuncios y analizar el tráfico.
         </p>
-        <p className="text-xs mt-2" style={{ color: '#8BA3C7' }}>
+        <p className="mt-2 text-xs text-marea-muted">
           Puedes aceptar (anuncios personalizados) o rechazar (anuncios no personalizados). Más info en{' '}
-          <a href="/cookies" className="underline" style={{ color: '#00D4FF' }}>
+          <a href="/cookies" className="font-medium text-marea-action underline">
             Política de Cookies
           </a>{' '}
           y{' '}
-          <a href="/privacy" className="underline" style={{ color: '#00D4FF' }}>
+          <a href="/privacy" className="font-medium text-marea-action underline">
             Privacidad
           </a>
           .
         </p>
-        <div className="mt-4 flex gap-3 justify-end">
+        <div className="mt-4 flex justify-end gap-3">
           <button
             onClick={deny}
-            className="rounded-full px-5 py-2 text-sm font-medium"
-            style={{ background: 'transparent', border: '1px solid #1E3A5F', color: '#8BA3C7' }}
+            className="rounded-full border border-marea-border bg-transparent px-5 py-2 text-sm font-medium text-marea-ink transition-colors hover:bg-marea-bone"
           >
             Rechazar
           </button>
           <button
             onClick={accept}
-            className="rounded-full px-5 py-2 text-sm font-bold"
-            style={{ background: '#00D4FF', color: '#0B1120' }}
+            className="rounded-full bg-marea-action px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#0B5E75]"
           >
             Aceptar
           </button>
