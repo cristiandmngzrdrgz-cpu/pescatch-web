@@ -62,11 +62,11 @@ function StarRating({ value }: { value: number }) {
   return (
     <div className="flex items-center gap-1">
       {[1, 2, 3, 4, 5].map(s => (
-        <svg key={s} className="w-4 h-4" viewBox="0 0 24 24" fill={s <= Math.round(value) ? '#FFB800' : '#1E3A5F'}>
+        <svg key={s} className="h-4 w-4" viewBox="0 0 24 24" fill={s <= Math.round(value) ? '#B45309' : '#E3DED2'}>
           <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
         </svg>
       ))}
-      <span className="text-xs ml-1" style={{ color: '#8BA3C7' }}>{value}</span>
+      <span className="ml-1 text-xs text-marea-muted">{value}</span>
     </div>
   )
 }
@@ -74,12 +74,12 @@ function StarRating({ value }: { value: number }) {
 function ScoreBar({ value, label }: { value: number; label: string }) {
   return (
     <div className="mb-2">
-      <div className="flex justify-between text-xs mb-0.5" style={{ color: '#8BA3C7' }}>
+      <div className="mb-0.5 flex justify-between text-xs text-marea-muted">
         <span>{label}</span>
         <span>{value}/100</span>
       </div>
-      <div className="h-1.5 rounded-full overflow-hidden" style={{ background: '#1A2535' }}>
-        <div className="h-full rounded-full" style={{ width: `${value}%`, background: 'linear-gradient(90deg, #00D4FF, #FFB800)' }} />
+      <div className="h-1.5 overflow-hidden rounded-full bg-marea-bone">
+        <div className="h-full rounded-full bg-marea-action" style={{ width: `${value}%` }} />
       </div>
     </div>
   )
@@ -134,31 +134,30 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     <>
       <JsonLd data={[blogSchema, breadcrumbs, ...(faqSchema ? [faqSchema] : [])]} />
     <div className="mx-auto max-w-7xl px-4 py-12">
-      <nav className="flex items-center gap-2 text-sm mb-8" style={{ color: '#4A6080' }}>
-        <Link href="/" className="hover:text-[#00D4FF] transition-colors">Inicio</Link>
-        <span style={{ color: '#1E3A5F' }}>/</span>
-        <Link href="/blog" className="hover:text-[#00D4FF] transition-colors">Blog</Link>
-        <span style={{ color: '#1E3A5F' }}>/</span>
-        <span className="truncate max-w-[200px]" style={{ color: '#E8F0FE' }}>{post.title}</span>
+      <nav className="mb-8 flex items-center gap-2 text-sm text-marea-muted" aria-label="Ruta de navegación">
+        <Link href="/" className="transition-colors hover:text-marea-action">Inicio</Link>
+        <span className="text-marea-border">/</span>
+        <Link href="/blog" className="transition-colors hover:text-marea-action">Blog</Link>
+        <span className="text-marea-border">/</span>
+        <span className="max-w-[200px] truncate text-marea-ink">{post.title}</span>
       </nav>
 
-      <h1 className="text-3xl md:text-4xl font-extrabold leading-tight mb-4" style={{ color: '#E8F0FE' }}>{post.title}</h1>
-      <p className="text-lg mb-8" style={{ color: '#8BA3C7', lineHeight: '1.7' }}>{post.excerpt}</p>
+      <h1 className="mb-4 font-display text-3xl font-bold leading-tight text-marea-ink md:text-4xl">{post.title}</h1>
+      <p className="mb-8 text-lg leading-[1.7] text-marea-muted">{post.excerpt}</p>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
         {/* TOC Sidebar */}
         {toc.length > 0 && (
-          <aside className="hidden lg:block lg:col-span-1">
-            <div className="sticky top-24 rounded-2xl p-5" style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider mb-4" style={{ color: '#00D4FF' }}>
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <aside className="hidden lg:col-span-1 lg:block">
+            <div className="sticky top-24 rounded-2xl border border-marea-border bg-marea-paper p-5">
+              <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-marea-action">
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 Contenido
               </div>
               <nav className="space-y-1.5">
                 {toc.map((entry) => (
                   <a key={entry.id} href={`#${entry.id}`}
-                    className="block text-xs py-1.5 px-3 rounded-lg transition-all duration-200 hover:text-[#00D4FF] hover:bg-[#1A2535] no-underline"
-                    style={{ color: '#8BA3C7' }}>
+                    className="block rounded-lg px-3 py-1.5 text-xs text-marea-muted no-underline transition-all duration-200 hover:bg-marea-bone hover:text-marea-action">
                     {entry.text}
                   </a>
                 ))}
@@ -168,20 +167,19 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         )}
 
         {/* Main content */}
-        <div className={toc.length > 0 ? 'lg:col-span-3' : 'lg:col-span-4 max-w-3xl mx-auto'}>
+        <div className={toc.length > 0 ? 'lg:col-span-3' : 'mx-auto max-w-3xl lg:col-span-4'}>
 
           {/* Mobile TOC */}
           {toc.length > 0 && (
-            <details className="lg:hidden mb-6 rounded-2xl overflow-hidden" style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-              <summary className="flex items-center gap-2 p-4 text-sm font-semibold cursor-pointer select-none" style={{ color: '#00D4FF' }}>
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <details className="mb-6 overflow-hidden rounded-2xl border border-marea-border bg-marea-paper lg:hidden">
+              <summary className="flex cursor-pointer select-none items-center gap-2 p-4 text-sm font-semibold text-marea-action">
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 Contenido del artículo
               </summary>
-              <div className="px-4 pb-4 space-y-1">
+              <div className="space-y-1 px-4 pb-4">
                 {toc.map((entry) => (
                   <a key={entry.id} href={`#${entry.id}`}
-                    className="block text-xs py-1.5 px-3 rounded-lg transition-colors hover:text-[#00D4FF] no-underline"
-                    style={{ color: '#8BA3C7' }}>
+                    className="block rounded-lg px-3 py-1.5 text-xs text-marea-muted no-underline transition-colors hover:text-marea-action">
                     {entry.text}
                   </a>
                 ))}
@@ -191,43 +189,39 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
           {/* Hero product cards */}
           {products.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+            <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {products.map((p, i) => {
                 const best = p.stores.reduce((a, b) => parseFloat(a.price) < parseFloat(b.price) ? a : b)
                 return (
                 <div key={i}
-                  className="group relative rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(0,212,255,0.12)]"
-                  style={{ border: '1px solid #1E3A5F', height: '340px' }}>
-                  <Image src={p.image} alt={p.title} fill sizes="33vw" className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <div className="absolute inset-0" style={{
-                    background: 'linear-gradient(180deg, rgba(11,18,32,0.05) 0%, rgba(11,18,32,0.2) 25%, rgba(11,18,32,0.85) 55%, #0B1120 100%)',
-                  }} />
-                  <div className="absolute inset-x-0 bottom-0 p-4">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-[0.6rem] font-bold px-2 py-1 rounded-full"
-                        style={{ background: `${badgeColor(i)}30`, backdropFilter: 'blur(8px)', color: badgeColor(i), border: `1px solid ${badgeColor(i)}50` }}>
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-marea-border bg-marea-paper transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(11,26,48,0.08)]">
+                  <div className="relative h-36 flex-shrink-0 overflow-hidden bg-marea-img-bg">
+                    <Image src={p.image} alt={p.title} fill sizes="33vw" className="object-contain p-3 transition-transform duration-500 group-hover:scale-105" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-4">
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <span className="rounded-full px-2 py-1 text-[0.6rem] font-bold"
+                        style={{ background: `${badgeColor(i)}1A`, color: badgeColor(i), border: `1px solid ${badgeColor(i)}40` }}>
                         #{i + 1} {badgeLabel(i)}
                       </span>
                       {p.stores.length > 1 && (
-                        <span className="text-[0.6rem] font-bold px-2 py-1 rounded-full" style={{ background: 'rgba(0,212,255,0.15)', backdropFilter: 'blur(8px)', color: '#00D4FF', border: '1px solid rgba(0,212,255,0.25)' }}>
+                        <span className="rounded-full border border-marea-action/25 bg-marea-action/10 px-2 py-1 text-[0.6rem] font-bold text-marea-action">
                           {p.stores.length} tiendas
                         </span>
                       )}
                     </div>
-                    <h3 className="font-bold mb-1 text-sm leading-snug" style={{ color: '#E8F0FE' }}>{p.title}</h3>
+                    <h3 className="mb-1 text-sm font-bold leading-snug text-marea-ink">{p.title}</h3>
                     <StarRating value={p.rating} />
-                    <div className="mt-2.5">
+                    <div className="mt-auto pt-2.5">
                       <a href={bestStoreUrl(best)} target="_blank" rel="nofollow sponsored"
-                        className="flex items-center justify-between w-full p-2.5 rounded-xl transition-all duration-200 hover:bg-[#1A2535] no-underline"
-                        style={{ background: 'rgba(0,212,255,0.08)', border: '1px solid rgba(0,212,255,0.15)' }}>
-                        <span className="text-xs" style={{ color: '#A0B8D8' }}>{best.name}</span>
-                        <span className="text-sm font-bold" style={{ color: '#FFB800' }}>{best.price}</span>
+                        className="flex w-full items-center justify-between rounded-xl border border-marea-action/20 bg-marea-action/5 p-2.5 no-underline transition-all duration-200 hover:bg-marea-action/10">
+                        <span className="text-xs text-marea-muted">{best.name}</span>
+                        <span className="text-sm font-bold text-marea-ink">{best.price}</span>
                       </a>
                       {hasDeal(p.slug) && (
                         <Link href={`/deals/${p.slug}`}
-                          className="flex items-center justify-center gap-1 mt-1.5 text-[0.55rem] font-bold uppercase tracking-wider rounded-lg py-1.5 transition-all no-underline hover:bg-[#1A2535]"
-                          style={{ color: '#00D4FF', border: '1px solid rgba(0,212,255,0.15)' }}>
-                          <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                          className="mt-1.5 flex items-center justify-center gap-1 rounded-lg border border-marea-action/20 py-1.5 text-[0.55rem] font-bold uppercase tracking-wider text-marea-action no-underline transition-all hover:bg-marea-action/10">
+                          <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
                           En PesCatch
                         </Link>
                       )}
@@ -239,25 +233,25 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           )}
 
           {/* Article */}
-          <div className="text-base leading-relaxed mb-10" style={{ color: '#8BA3C7' }}>
+          <div className="mb-10 text-base leading-relaxed text-marea-ink/80">
             <BlogCtaTracker />
             <div dangerouslySetInnerHTML={{ __html: mdToHtml(clean, products.map((p) => ({ ...p, slug: hasDeal(p.slug) ? p.slug : undefined }))) }} />
           </div>
 
           {/* Scores */}
           {products.length > 0 && (
-            <div className="rounded-2xl p-6 md:p-8 mb-10" style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-              <h2 className="text-xl font-bold mb-6" style={{ color: '#E8F0FE' }}>Puntuaciones detalladas</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="mb-10 rounded-2xl border border-marea-border bg-marea-paper p-6 md:p-8">
+              <h2 className="mb-6 font-display text-xl font-bold text-marea-ink">Puntuaciones detalladas</h2>
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {products.map((p, i) => (
                   <div key={i}>
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 relative" style={{ background: 'linear-gradient(135deg, #1A2535, rgba(0,212,255,0.05))' }}>
+                    <div className="mb-3 flex items-center gap-3">
+                      <div className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg bg-marea-img-bg">
                         <Image src={p.image} alt="" fill sizes="40px" className="object-contain p-1" />
                       </div>
                       <div className="min-w-0">
-                        <div className="font-semibold text-xs truncate" style={{ color: '#E8F0FE' }}>{p.title}</div>
-                        <div className="font-bold text-sm" style={{ color: '#FFB800' }}>{p.stores[0]?.price || ''}</div>
+                        <div className="truncate text-xs font-semibold text-marea-ink">{p.title}</div>
+                        <div className="text-sm font-bold text-marea-ink">{p.stores[0]?.price || ''}</div>
                       </div>
                     </div>
                     {Object.entries(p.scores || {}).map(([label, value]) => (
@@ -271,54 +265,51 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
           {/* Table comparison */}
           {products.length > 0 && (
-            <div className="rounded-2xl overflow-hidden mb-10" style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
+            <div className="mb-10 overflow-hidden rounded-2xl border border-marea-border bg-marea-paper">
               <div className="p-6 pb-0">
-                <h2 className="text-xl font-bold mb-1" style={{ color: '#E8F0FE' }}>Comparativa rápida</h2>
-                <p className="text-sm mb-4" style={{ color: '#8BA3C7' }}>Resumen de los productos analizados</p>
+                <h2 className="mb-1 font-display text-xl font-bold text-marea-ink">Comparativa rápida</h2>
+                <p className="mb-4 text-sm text-marea-muted">Resumen de los productos analizados</p>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr style={{ borderBottom: '1px solid #1E3A5F' }}>
-                      <th className="text-left p-4 font-semibold" style={{ color: '#4A6080' }}>Producto</th>
-                      <th className="text-center p-4 font-semibold" style={{ color: '#4A6080' }}>Precio</th>
-                      <th className="text-center p-4 font-semibold" style={{ color: '#4A6080' }}>Valoración</th>
-                      <th className="text-center p-4 font-semibold hidden sm:table-cell" style={{ color: '#4A6080' }}>Mejor tienda</th>
-                      <th className="text-right p-4 font-semibold" style={{ color: '#4A6080' }}></th>
+                    <tr className="border-b border-marea-border">
+                      <th className="p-4 text-left font-semibold text-marea-muted">Producto</th>
+                      <th className="p-4 text-center font-semibold text-marea-muted">Precio</th>
+                      <th className="p-4 text-center font-semibold text-marea-muted">Valoración</th>
+                      <th className="hidden p-4 text-center font-semibold text-marea-muted sm:table-cell">Mejor tienda</th>
+                      <th className="p-4 text-right font-semibold text-marea-muted"></th>
                     </tr>
                   </thead>
                   <tbody>
                     {products.map((p, i) => {
                       const best = p.stores.reduce((a, b) => parseFloat(a.price) < parseFloat(b.price) ? a : b)
                       return (
-                        <tr key={i} style={{ borderBottom: i < products.length - 1 ? '1px solid #1E3A5F' : 'none' }}
-                          className="hover:bg-[#1A2535] transition-colors">
+                        <tr key={i} className={`transition-colors hover:bg-marea-bone/60 ${i < products.length - 1 ? 'border-b border-marea-border' : ''}`}>
                           <td className="p-4">
                             <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0" style={{ background: 'linear-gradient(135deg, #1A2535, rgba(0,212,255,0.05))' }}>
-                                <img src={p.image} alt="" className="w-full h-full object-contain p-1" />
+                              <div className="h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg bg-marea-img-bg">
+                                <img src={p.image} alt="" className="h-full w-full object-contain p-1" />
                               </div>
                               <div>
-                                <div className="font-semibold text-xs" style={{ color: '#E8F0FE' }}>{p.title}</div>
+                                <div className="text-xs font-semibold text-marea-ink">{p.title}</div>
                               </div>
                             </div>
                           </td>
-                          <td className="p-4 text-center font-bold" style={{ color: '#FFB800' }}>{best.price}</td>
+                          <td className="p-4 text-center font-bold text-marea-ink">{best.price}</td>
                           <td className="p-4 text-center"><StarRating value={p.rating} /></td>
-                          <td className="p-4 text-center hidden sm:table-cell" style={{ color: '#8BA3C7' }}>{best.name}</td>
+                          <td className="hidden p-4 text-center text-marea-muted sm:table-cell">{best.name}</td>
                           <td className="p-4 text-right">
                             <div className="flex items-center justify-end gap-2">
                               {hasDeal(p.slug) && (
                                 <Link href={`/deals/${p.slug}`}
-                                  className="text-[0.55rem] font-bold uppercase tracking-wider px-2 py-1 rounded-full no-underline transition-all hover:bg-[#1A2535]"
-                                  style={{ color: '#00D4FF', border: '1px solid rgba(0,212,255,0.15)' }}>
+                                  className="rounded-full border border-marea-action/25 px-2 py-1 text-[0.55rem] font-bold uppercase tracking-wider text-marea-action no-underline transition-all hover:bg-marea-action/10">
                                   PesCatch
                                 </Link>
                               )}
                               <a href={bestStoreUrl(best)} target="_blank" rel="nofollow sponsored"
-                                className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full transition-all hover:gap-1.5 no-underline"
-                                style={{ background: '#00D4FF', color: '#0B1120' }}>
-                                Ver <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                className="inline-flex items-center gap-1 rounded-full bg-marea-action px-3 py-1.5 text-xs font-semibold text-white no-underline transition-all hover:gap-1.5">
+                                Ver <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                               </a>
                             </div>
                           </td>
@@ -333,49 +324,46 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
           {/* CTAs */}
           {products.length > 0 && (
-            <div className="rounded-2xl p-6 md:p-8 mb-10" style={{ background: 'linear-gradient(135deg, #111827, #0B1120)', border: '1px solid #1E3A5F' }}>
-              <h2 className="text-xl font-bold mb-6" style={{ color: '#E8F0FE' }}>Dónde comprar cada producto</h2>
+            <div className="mb-10 rounded-2xl border border-marea-border bg-marea-paper p-6 md:p-8">
+              <h2 className="mb-6 font-display text-xl font-bold text-marea-ink">Dónde comprar cada producto</h2>
               <div className="space-y-3">
                 {products.map((p, i) => {
                   const sorted = [...p.stores].sort((a, b) => parseFloat(a.price) - parseFloat(b.price))
                   return (
-                  <div key={i} className="rounded-xl p-4 transition-all duration-300"
-                    style={{ background: '#0B1120', border: '1px solid #1E3A5F' }}>
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 relative" style={{ background: 'linear-gradient(135deg, #1A2535, rgba(0,212,255,0.05))' }}>
+                  <div key={i} className="rounded-xl border border-marea-border bg-marea-bone/40 p-4 transition-all duration-300">
+                    <div className="mb-3 flex items-center gap-3">
+                      <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg bg-marea-img-bg">
                         <Image src={p.image} alt="" fill sizes="48px" className="object-contain p-1" />
                       </div>
-                      <div className="flex-1 min-w-0">
+                      <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold px-1.5 py-0.5 rounded" style={{ background: `${badgeColor(i)}20`, color: badgeColor(i) }}>#{i + 1}</span>
-                          <div className="font-semibold text-sm truncate" style={{ color: '#E8F0FE' }}>{p.title}</div>
+                          <span className="rounded px-1.5 py-0.5 text-xs font-bold" style={{ background: `${badgeColor(i)}1A`, color: badgeColor(i) }}>#{i + 1}</span>
+                          <div className="truncate text-sm font-semibold text-marea-ink">{p.title}</div>
                         </div>
                       </div>
                     </div>
                     <div className="space-y-1.5">
                       {sorted.map((s, si) => (
                         <a key={si} href={bestStoreUrl(s)} target="_blank" rel="nofollow sponsored"
-                          className="flex items-center justify-between px-3 py-2 rounded-lg transition-all no-underline hover:bg-[#1A2535] group"
-                          style={{ background: si === 0 ? 'rgba(255,184,0,0.06)' : 'transparent' }}>
+                          className={`group flex items-center justify-between rounded-lg px-3 py-2 no-underline transition-all hover:bg-marea-action/5 ${si === 0 ? 'bg-marea-success/5' : ''}`}>
                           <div className="flex items-center gap-2">
-                            <span className="text-sm" style={{ color: '#8BA3C7' }}>{s.name}</span>
+                            <span className="text-sm text-marea-muted">{s.name}</span>
                             {si === 0 && (
-                              <span className="text-[0.6rem] font-bold px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(255,184,0,0.15)', color: '#FFB800' }}>
+                              <span className="rounded-full bg-marea-success/10 px-1.5 py-0.5 text-[0.6rem] font-bold text-marea-success">
                                 Mejor precio
                               </span>
                             )}
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className="text-sm font-bold" style={{ color: si === 0 ? '#FFB800' : '#4A6080' }}>{s.price}</span>
-                            <svg className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" style={{ color: '#4A6080' }} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            <span className={`text-sm font-bold ${si === 0 ? 'text-marea-ink' : 'text-marea-muted'}`}>{s.price}</span>
+                            <svg className="h-4 w-4 text-marea-muted transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                           </div>
                         </a>
                       ))}
                       {hasDeal(p.slug) && (
                         <Link href={`/deals/${p.slug}`}
-                          className="flex items-center justify-center gap-1 mt-2 text-[0.55rem] font-bold uppercase tracking-wider py-1.5 rounded-lg transition-all no-underline hover:bg-[#1A2535]"
-                          style={{ color: '#00D4FF', border: '1px solid rgba(0,212,255,0.15)' }}>
-                          <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                          className="mt-2 flex items-center justify-center gap-1 rounded-lg border border-marea-action/20 py-1.5 text-[0.55rem] font-bold uppercase tracking-wider text-marea-action no-underline transition-all hover:bg-marea-action/10">
+                          <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
                           Ver en PesCatch
                         </Link>
                       )}
@@ -387,8 +375,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           )}
 
           {/* Ad */}
-          <div className="rounded-xl p-6 text-center" style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-            <p className="text-sm" style={{ color: '#4A6080' }}>Publicidad</p>
+          <div className="rounded-xl border border-marea-border bg-marea-paper p-6 text-center">
+            <p className="text-sm text-marea-muted">Publicidad</p>
           </div>
         </div>
       </div>
