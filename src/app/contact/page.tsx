@@ -35,84 +35,82 @@ export default function ContactPage() {
     }
   }
 
-  const inputStyle = {
-    background: 'rgba(255,255,255,0.03)',
-    border: '1px solid rgba(30,58,95,0.5)',
-    color: '#E8F0FE',
-  }
+  const fieldClass =
+    'h-11 w-full rounded-xl border border-marea-border bg-marea-bone/50 px-3.5 text-sm text-marea-ink placeholder:text-marea-muted focus-visible:border-marea-action focus-visible:ring-marea-action/25'
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-extrabold tracking-tight mb-6" style={{ color: '#E8F0FE' }}>Contacto</h1>
-      <p className="text-lg mb-8" style={{ color: '#8BA3C7' }}>
+      <h1 className="mb-2 font-display text-3xl font-bold tracking-tight text-marea-ink">Contacto</h1>
+      <p className="mb-8 text-lg text-marea-muted">
         ¿Tienes alguna pregunta, sugerencia o has encontrado un error? Escríbenos.
       </p>
 
       <div className="space-y-6">
-        <div className="rounded-2xl p-6" style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-          <h2 className="font-bold mb-4" style={{ color: '#E8F0FE' }}>Formulario de contacto</h2>
+        <div className="rounded-2xl border border-marea-border bg-marea-paper p-6 md:p-8">
+          <h2 className="mb-4 font-display text-xl font-bold text-marea-ink">Formulario de contacto</h2>
           {status === 'success' ? (
-            <div className="rounded-xl p-4 text-center" style={{ background: 'rgba(38,222,129,0.1)', border: '1px solid rgba(38,222,129,0.2)' }}>
-              <p className="font-semibold" style={{ color: '#26DE81' }}>Mensaje enviado correctamente. Te responderemos pronto.</p>
+            <div className="rounded-xl border border-marea-success/25 bg-marea-success/10 p-4 text-center">
+              <p className="font-semibold text-marea-success">Mensaje enviado correctamente. Te responderemos pronto.</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium mb-1" style={{ color: '#8BA3C7' }}>Nombre (opcional)</label>
+                <label className="mb-1 block text-sm font-medium text-marea-muted">Nombre (opcional)</label>
                 <Input
                   value={form.name}
                   onChange={e => setForm(prev => ({ ...prev, name: e.target.value }))}
                   placeholder="Tu nombre"
-                  className="w-full h-11 text-sm rounded-xl"
-                  style={inputStyle}
+                  className={fieldClass}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1" style={{ color: '#8BA3C7' }}>Email *</label>
+                <label className="mb-1 block text-sm font-medium text-marea-muted">Email *</label>
                 <Input
                   type="email"
                   value={form.email}
                   onChange={e => setForm(prev => ({ ...prev, email: e.target.value }))}
                   placeholder="tu@email.com"
-                  className="w-full h-11 text-sm rounded-xl"
-                  style={status === 'error' ? { ...inputStyle, border: '1px solid rgba(239,68,68,0.5)' } : inputStyle}
+                  className={status === 'error' ? `${fieldClass} border-marea-discount/60` : fieldClass}
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1" style={{ color: '#8BA3C7' }}>Mensaje *</label>
+                <label className="mb-1 block text-sm font-medium text-marea-muted">Mensaje *</label>
                 <textarea
                   value={form.message}
                   onChange={e => setForm(prev => ({ ...prev, message: e.target.value }))}
                   placeholder="Escribe tu mensaje aquí..."
                   rows={5}
-                  className="w-full rounded-xl text-sm p-3 transition-all duration-200 resize-none"
-                  style={{ ...inputStyle, minHeight: '120px' }}
+                  className="w-full resize-none rounded-xl border border-marea-border bg-marea-bone/50 p-3.5 text-sm text-marea-ink transition-all duration-200 placeholder:text-marea-muted focus:outline-none focus:ring-2 focus:ring-marea-action/25"
+                  style={{ minHeight: '120px' }}
                   required
                 />
               </div>
               {status === 'error' && (
-                <p className="text-xs" style={{ color: '#EF4444' }}>{error}</p>
+                <p className="text-xs font-medium text-marea-discount">{error}</p>
               )}
-              <Button type="submit" disabled={status === 'loading'} className="h-11 px-6 font-semibold rounded-xl transition-all duration-200 glow-cta"
-                style={{ background: '#00D4FF', color: '#0B1120', boxShadow: '0 0 12px rgba(0,212,255,0.3)' }}>
+              <Button
+                type="submit"
+                disabled={status === 'loading'}
+                className="h-11 rounded-xl bg-marea-action px-6 text-sm font-semibold text-white transition-all duration-200 hover:opacity-90 disabled:opacity-60"
+              >
                 {status === 'loading' ? 'Enviando...' : 'Enviar mensaje'}
               </Button>
             </form>
           )}
         </div>
 
-        <div className="rounded-2xl p-6" style={{ background: '#111827', border: '1px solid #1E3A5F' }}>
-          <h2 className="font-bold mb-4" style={{ color: '#E8F0FE' }}>Email directo</h2>
-          <p className="text-sm" style={{ color: '#8BA3C7' }}>
+        <div className="rounded-2xl border border-marea-border bg-marea-paper p-6 md:p-8">
+          <h2 className="mb-4 font-display text-xl font-bold text-marea-ink">Email directo</h2>
+          <p className="text-sm text-marea-muted">
             Para consultas generales:{' '}
-            <a href="mailto:contacto@pescatch.es" className="font-medium hover:underline" style={{ color: '#00D4FF' }}>
+            <a href="mailto:contacto@pescatch.es" className="font-medium text-marea-action hover:underline">
               contacto@pescatch.es
             </a>
           </p>
-          <p className="text-sm mt-2" style={{ color: '#8BA3C7' }}>
+          <p className="mt-2 text-sm text-marea-muted">
             Para reportar un error en un deal:{' '}
-            <a href="mailto:errores@pescatch.es" className="font-medium hover:underline" style={{ color: '#00D4FF' }}>
+            <a href="mailto:errores@pescatch.es" className="font-medium text-marea-action hover:underline">
               errores@pescatch.es
             </a>
           </p>

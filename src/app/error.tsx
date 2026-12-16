@@ -16,27 +16,25 @@ export default function Error({
   }, [error])
 
   return (
-    <div className="flex items-center justify-center min-h-[70vh] px-4" style={{ background: '#0B1120' }}>
-      <div className="text-center max-w-md">
-        <div className="w-16 h-16 mx-auto mb-6 rounded-2xl flex items-center justify-center" style={{ background: 'rgba(255,71,87,0.1)' }}>
-          <Fish className="h-8 w-8" style={{ color: '#FF4757' }} />
+    <div className="flex min-h-[70vh] items-center justify-center px-4">
+      <div className="max-w-md text-center">
+        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-marea-discount/10">
+          <Fish className="h-8 w-8 text-marea-discount" />
         </div>
-        <h1 className="text-2xl font-extrabold mb-3" style={{ color: '#E8F0FE' }}>Algo salió mal</h1>
-        <p className="text-sm mb-6 leading-relaxed" style={{ color: '#8BA3C7' }}>
+        <h1 className="mb-3 font-display text-2xl font-bold text-marea-ink">Algo salió mal</h1>
+        <p className="mb-6 text-sm leading-relaxed text-marea-muted">
           Ha ocurrido un error inesperado. Puedes intentarlo de nuevo o volver al inicio.
         </p>
-        <div className="flex gap-3 justify-center">
+        <div className="flex justify-center gap-3">
           <button
             onClick={reset}
-            className="px-6 py-2.5 font-semibold text-sm rounded-xl transition-all hover:scale-105"
-            style={{ background: '#00D4FF', color: '#0B1120' }}
+            className="rounded-xl bg-marea-action px-6 py-2.5 text-sm font-semibold text-white transition-all hover:opacity-90"
           >
             Intentar de nuevo
           </button>
           <Link
             href="/"
-            className="px-6 py-2.5 font-semibold text-sm rounded-xl transition-all hover:scale-105"
-            style={{ background: '#1A2535', border: '1px solid #1E3A5F', color: '#8BA3C7' }}
+            className="rounded-xl border border-marea-border bg-marea-paper px-6 py-2.5 text-sm font-semibold text-marea-ink transition-all hover:border-marea-action/40 hover:text-marea-action"
           >
             Ir al inicio
           </Link>
