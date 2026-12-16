@@ -23,7 +23,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           width: 1200,
           height: 630,
           display: 'flex',
-          background: 'linear-gradient(135deg, #0F1A2E 0%, #162035 50%, #1A2535 100%)',
+          background: 'linear-gradient(135deg, #F7F4ED 0%, #F4F1E9 50%, #EDE8DC 100%)',
           fontFamily: 'system-ui, sans-serif',
           position: 'relative',
           overflow: 'hidden',
@@ -34,12 +34,12 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           style={{
             position: 'absolute',
             inset: 0,
-            backgroundImage: 'radial-gradient(circle at 25px 25px, rgba(0,212,255,0.03) 1px, transparent 1px)',
+            backgroundImage: 'radial-gradient(circle at 25px 25px, rgba(11,26,48,0.05) 1px, transparent 1px)',
             backgroundSize: '50px 50px',
           }}
         />
 
-        {/* Glow accents */}
+        {/* Soft accents */}
         <div
           style={{
             position: 'absolute',
@@ -48,7 +48,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             width: 500,
             height: 500,
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(14,116,144,0.08) 0%, transparent 70%)',
           }}
         />
         <div
@@ -59,7 +59,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             width: 400,
             height: 400,
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(255,184,0,0.05) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(217,72,15,0.05) 0%, transparent 70%)',
           }}
         />
 
@@ -85,7 +85,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
                 maxHeight: 450,
                 objectFit: 'contain',
                 borderRadius: 16,
-                filter: 'drop-shadow(0 8px 32px rgba(0,0,0,0.4))',
+                filter: 'drop-shadow(0 8px 32px rgba(11,26,48,0.18))',
               }}
             />
           ) : (
@@ -97,9 +97,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                background: '#1E3A5F',
+                background: '#E3DED2',
                 fontSize: 80,
-                color: '#4A6080',
+                color: '#5B6B7C',
               }}
             >
               🎣
@@ -131,19 +131,19 @@ export default async function Image({ params }: { params: Promise<{ slug: string
                 style={{
                   fontSize: 14,
                   fontWeight: 600,
-                  color: '#00D4FF',
+                  color: '#0E7490',
                   textTransform: 'uppercase',
                   letterSpacing: '0.05em',
                   padding: '6px 14px',
                   borderRadius: 20,
-                  background: 'rgba(0,212,255,0.1)',
-                  border: '1px solid rgba(0,212,255,0.2)',
+                  background: 'rgba(14,116,144,0.1)',
+                  border: '1px solid rgba(14,116,144,0.2)',
                 }}
               >
                 {store}
               </span>
               {brand && (
-                <span style={{ fontSize: 14, color: '#4A6080', fontWeight: 500 }}>
+                <span style={{ fontSize: 14, color: '#5B6B7C', fontWeight: 500 }}>
                   {brand}
                 </span>
               )}
@@ -155,7 +155,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             style={{
               fontSize: 42,
               fontWeight: 800,
-              color: '#E8F0FE',
+              color: '#0B1A30',
               lineHeight: 1.15,
               margin: 0,
               marginBottom: 24,
@@ -175,8 +175,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
                 style={{
                   fontSize: 52,
                   fontWeight: 900,
-                  color: '#FFB800',
-                  textShadow: '0 0 20px rgba(255,184,0,0.15)',
+                  color: '#0B1A30',
                 }}
               >
                 {price}
@@ -186,7 +185,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               <span
                 style={{
                   fontSize: 28,
-                  color: '#4A6080',
+                  color: '#5B6B7C',
                   textDecoration: 'line-through',
                 }}
               >
@@ -198,12 +197,11 @@ export default async function Image({ params }: { params: Promise<{ slug: string
                 style={{
                   fontSize: 20,
                   fontWeight: 800,
-                  color: discount >= 50 ? '#FF4757' : '#FFB800',
+                  color: '#D9480F',
                   padding: '6px 16px',
                   borderRadius: 20,
-                  background: discount >= 50
-                    ? 'rgba(255,71,87,0.15)'
-                    : 'rgba(255,184,0,0.15)',
+                  background: 'rgba(217,72,15,0.10)',
+                  border: '1px solid rgba(217,72,15,0.25)',
                 }}
               >
                 -{discount}%
@@ -225,13 +223,13 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               style={{
                 fontSize: 18,
                 fontWeight: 700,
-                color: '#00D4FF',
+                color: '#0E7490',
                 letterSpacing: '0.02em',
               }}
             >
               PesCatch.es
             </span>
-            <span style={{ fontSize: 14, color: '#4A6080' }}>
+            <span style={{ fontSize: 14, color: '#5B6B7C' }}>
               — Chollos de material de pesca
             </span>
           </div>

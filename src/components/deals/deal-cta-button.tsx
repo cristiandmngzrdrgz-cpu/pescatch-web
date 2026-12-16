@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useId } from 'react'
 import { ShoppingCart, Zap, ExternalLink, ShieldCheck, Truck, RefreshCw, Bell } from 'lucide-react'
 import { trackDealClick } from '@/lib/analytics'
 
@@ -13,10 +14,6 @@ interface DealCtaButtonProps {
   category: string
   discountPercent?: number
   shippingFree?: boolean
-}
-
-function generateClickId(): string {
-  return `click_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`
 }
 
 async function trackClickLocal(clickId: string, dealId: string, storeId: string) {
@@ -34,7 +31,8 @@ async function trackClickLocal(clickId: string, dealId: string, storeId: string)
 
 export function DealCtaButton({ href, storeName, storeId, price, dealId, category, discountPercent, shippingFree }: DealCtaButtonProps) {
   const isHighDiscount = discountPercent && discountPercent >= 50
-  const clickId = generateClickId()
+  // useId es estable entre servidor y cliente (date/random rompían la hidratación)
+  const clickId = `click_${useId().replace(/[^a-zA-Z0-9]/g, '')}`
 
   // Add subId to Amazon URLs for tracking
   const trackedHref = storeId === 'amazon' && !href.includes('subId=')

@@ -9,11 +9,7 @@ import { Clock, Store, Truck, ChevronUp, Fish, Star, ShoppingCart, ArrowRight, C
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { CATEGORIES, STORES } from '@/types'
 import type { Deal } from '@/types'
-import { useState } from 'react'
-
-function generateClickId(): string {
-  return `click_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`
-}
+import { useId, useState } from 'react'
 
 async function trackClickLocal(clickId: string, dealId: string, storeId: string) {
   try {
@@ -49,7 +45,8 @@ export function DealCard({ deal, bestPriceStore, storeCount }: DealCardProps) {
   const hasDiscount = deal.discountPercent > 0 && deal.originalPrice > deal.salePrice
   const isAmazing = deal.discountPercent >= 50
 
-  const clickId = generateClickId()
+  // useId es estable entre servidor y cliente (date/random rompían la hidratación)
+  const clickId = `click_${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const baseHref = deal.store.id === 'amazon' ? buildAmazonUrl(deal.affiliateUrl) : deal.affiliateUrl
   const trackedHref = deal.store.id === 'amazon' && !baseHref.includes('subId=')
     ? `${baseHref}${baseHref.includes('?') ? '&' : '?'}subId=${clickId}`
@@ -120,7 +117,8 @@ export function DealCard({ deal, bestPriceStore, storeCount }: DealCardProps) {
             </div>
           )}
         </div>
-        <div className="p-5">
+      </Link>
+      <div className="p-5">
           <div className="mb-1.5 flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-marea-action">
             {CATEGORIES.find(c => c.id === deal.category)?.name || deal.category}
           </div>
@@ -152,9 +150,11 @@ export function DealCard({ deal, bestPriceStore, storeCount }: DealCardProps) {
               </>
             )}
           </div>
-          <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-marea-ink transition-colors duration-300 group-hover:text-marea-action">
-            {deal.title}
-          </h3>
+          <Link href={`/deals/${deal.slug}`}>
+            <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-marea-ink transition-colors duration-300 group-hover:text-marea-action">
+              {deal.title}
+            </h3>
+          </Link>
           {deal.rating && (
             <div className="mt-2 flex items-center gap-1">
               <Star className="h-3.5 w-3.5 fill-[#B45309] text-[#B45309]" />
@@ -174,7 +174,6 @@ export function DealCard({ deal, bestPriceStore, storeCount }: DealCardProps) {
             )}
           </div>
         </div>
-      </Link>
 
       {/* Direct buy CTA */}
       <div className="px-5 pb-5 pt-0">
