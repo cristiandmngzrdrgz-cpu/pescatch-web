@@ -11,7 +11,7 @@
 | 16-dic | Guía | `vadeadores-pesca-invierno-neopreno-transpirable` | Draft. Re-verificar los 6 precios antes de publicar |
 | 17-dic | Roundup | `chollos-pesca-semana-51-2026` | Por montar |
 | 24-dic | Roundup | `chollos-pesca-semana-52-2026` | Por montar (nochebuena: publicar el 23) |
-| 29-dic | Guía | `regalos-reyes-pescadores-2027` | Draft. Re-verificar 10 precios y actualizar la fecha del copy |
+| 29-dic | Guía | `regalos-reyes-pescadores-2027` | ✅ Publicada el 17-dic: 10 fichas verificadas; X-Rap Saltwater Baitfish (B077FJV1L7) nuevo |
 | 31-dic | — | — | Descanso: no publicar el 31 ni el 1 |
 
 ## Enero 2027
