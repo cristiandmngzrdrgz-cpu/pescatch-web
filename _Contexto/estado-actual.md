@@ -1,6 +1,6 @@
 ---
 tags: [vault/brain, vault/onboarding]
-fecha: 2026-07-30
+fecha: 2026-12-21
 ---
 
 # Estado actual del proyecto
@@ -9,7 +9,25 @@ fecha: 2026-07-30
 
 ---
 
-## Lo último que se hizo (04 Sep 2026)
+## Lo último que se hizo (21 Dic 2026)
+
+**Guía de carretes de arrastre para embarcación y curricán:**
+- **Nueva guía**: `mejores-carretes-arrastre-embarcacion-currican-2026` publicada en local + Turso (45 posts publicados; 47 totales con 2 drafts). Contenido orientado a comisión alta con 6 multiplicadores verificados el 21-dic contra la ficha de Amazon con Playwright (`?th=1&psc=1`): Okuma Magda Pro Line Counter MA-15DX 83,32 € (4,2★/389), PENN Squall II Level Wind SQLII50LW 189,99 € (4,4★/343), PENN Senator 115L2 225,93 € (4,6★/360), PENN Fathom II Star Drag FTHII25NSD 239,99 € (4,5★/71), Shimano Torium SW TOR16HGA 258,41 € (4,6★/55) y PENN Squall SQL50VSW 321,81 € (4,6★/366). Los 6 sin tachado real → precio de ficha / 0 % (`originalPrice = salePrice`).
+- **Datos**: ratings, reviewCount e imágenes actualizados en local + Turso (`scripts/_archive/update-arrastre-deals-2026-12-21.ts --apply`). Post con 6 CTAs, 6 FAQPage, 6 enlaces `/deals/`, `relatedAsins` con los 6 ASIN, metaTitle 50 chars y metaDescription 144 chars sin sufijo `| PesCatch`; badgeColor en hex.
+- **Scripts**: `scripts/_archive/seed-carretes-arrastre-2026-12-21.ts`, `update-arrastre-deals-2026-12-21.ts` y `verify-arrastre-guide-2026-12-21.ts` (verificación OK); publicado con `npm run publish:post -- mejores-carretes-arrastre-embarcacion-currican-2026 -- --apply`.
+- **Verificación**: `npm test` 253/253 ✓, `npm run lint` 0 errores / 13 warnings, `npm run build` OK.
+
+## Sesión anterior (18-20 Dic 2026)
+
+**Alineación del blog con la BD + roundup semana 52 en borrador:**
+- **Auditoría**: `scripts/audit-blog-prices.ts` sobre 43 posts / 255 productos → `{"ok":255}` (0 fichas muertas, 0 sin slug, 0 precios/ratings desfasados).
+- **15 posts reescritos** con deals reales publicados en `data/pescatch.db` (prosa, tabla, FAQ, metas, title/excerpt): cajas/mochilas, fluorocarbono, carretes <100€, kit completo, carretes calidad-precio, kits de señuelos, carretes baratos AliExpress (reducido a los 3 reales), mejor carrete <100€, Shimano vs Daiwa, cañas surfcasting baratas, cañas surfcasting 2026, poteras Egi, cañas spinning, pulpo 2026 (sección de cañas de eging inexistentes → Vengeance CX, Okuma 12+1BB, poteras, egis UV y camarones) y dorada 2026 (cañas inexistentes → Seahunter Surf, Tanager SW, BIUTIFU BIGFISH, Exceler Spinning, ORRA Predator).
+- **Turso**: los 30 posts del primer pase + los 15 rewrites posteriores empujados por slug con `scripts/_archive/push-blog-alignment-2026-12-20.ts --apply`. Verificado local vs Turso: sin diferencias en los posts alineados; no se tocó `como-elegir-equipo-pesca` ni se subieron los borradores locales (`nudos-de-pesca-esenciales`, `chollos-pesca-semana-52-2026`).
+- **Roundup semana 52**: `chollos-pesca-semana-52-2026` en local como `draft + hidden=1` con `publishedAt: 2026-12-23T09:00:00.000Z` (`scripts/_archive/seed-roundup-week52-2026.ts`). 7 fichas con descuento real verificado el 20-dic (−10 % a −38 %, 14,85–67,39 €), 13.930 chars, metaDescription 146. **Pendiente el 23-dic**: `npm run publish:post -- chollos-pesca-semana-52-2026 -- --apply`.
+- **Infra**: `eslint.config.mjs` ignora `temp/**` (scratch local; backups y auditorías en `temp/`).
+- **Verificación**: `npm test` 253/253 ✓, `npm run lint` 0 errores / 13 warnings, `npm run build` OK. DB local: 46 posts (44 published + 2 draft), 186 deals published / 119 draft.
+
+## Sesión anterior (04 Sep 2026)
 
 **Mantenimiento semanal completo + backlog liquidado + fix scoring:**
 - **Local DB**: 176 deals (139 published: 72 AE + 67 Amazon, 37 draft), `pending_candidates` 0 pending (13 approved / 783 rejected) tras auditar los **53 pending** de `discover-auto.log` (04 Sep: 439 Amazon + 1248 AE → 50 candidatos). Audit `temp/audit-pending.ts`: todos AE con `rating 100 → 5.0 (0 reviews)` fake, Sougayilang genéricos, perillas/cabezal corte junk, duplicados x2-x4. Script `temp/clean-pending.ts --apply`: **51 rechazados**, `#1337` braided line duplicada de deal existente → rechazada, `#1333` kit 213 piezas ya approved en Turso → espejado a approved local. Backlog local liquidado.

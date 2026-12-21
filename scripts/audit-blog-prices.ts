@@ -190,7 +190,8 @@ async function main() {
       const ratingDiff =
         typeof product.rating === 'number' && deal.rating > 0 && Math.abs(product.rating - deal.rating) > 0.05
 
-      if (deal.status !== 'published' || deal.stockStatus !== 'in_stock') {
+      // 'limited' (últimas unidades) sigue siendo comprable: solo es muerto si está sin stock o despublicado.
+      if (deal.status !== 'published' || deal.stockStatus === 'out_of_stock') {
         findings.push({
           post: postSlug, product: product.title, slug: deal.slug, resolvedBy: by, kind: 'dead',
           postPrice, dbPrice: deal.salePrice, postRating: product.rating ?? null,

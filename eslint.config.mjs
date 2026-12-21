@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     // Scripts de uso local — no forman parte del build de producción.
     // Tienen any/console deliberados y no necesitan cumplir las mismas reglas.
     "scripts/**",
+    // Scratch local (backups, auditorías, scripts one-shot): fuera del build.
+    "temp/**",
   ]),
   // Reglas relajadas para archivos de datos/seed que no son código de app.
   {
