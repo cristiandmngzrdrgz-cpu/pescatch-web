@@ -11,7 +11,7 @@
 | 16-dic | Guía | `vadeadores-pesca-invierno-neopreno-transpirable` | Draft. Re-verificar los 6 precios antes de publicar |
 | 17-dic | Roundup | `chollos-pesca-semana-51-2026` | Por montar |
 | 24-dic | Roundup | `chollos-pesca-semana-52-2026` | ✅ Publicada el 27-dic con los precios re-verificados ese día (solo el Shakespeare Salt conserva descuento real, −38 %; el resto a precio de ficha o −4 %/−6 %) |
-| 29-dic | Guía | `regalos-reyes-pescadores-2027` | ✅ Publicada el 17-dic: 10 fichas verificadas; X-Rap Saltwater Baitfish (B077FJV1L7) nuevo |
+| 29-dic | Guía | `regalos-reyes-pescadores-2027` | ✅ Publicada el 17-dic: 10 fichas verificadas; X-Rap Saltwater Baitfish (B077FJV1L7) nuevo. **Actualizada el 31-dic** con precios/valoraciones/entrega verificados ese día: 1 solo descuento real (Shakespeare Salt 7000 −38 %), resto a 0 %, y solo 3 de los 10 llegan antes del 6-ene (Sandeel, Original Floating, Jointed el 5-ene) |
 | 31-dic | — | — | Descanso: no publicar el 31 ni el 1 |
 
 ## Enero 2027
@@ -19,7 +19,7 @@
 | Fecha | Tipo | Slug propuesto | Keyword principal | Enlaces internos |
 |---|---|---|---|---|
 | 7-ene | Roundup | `chollos-pesca-semana-1-2027` | chollos pesca | **Borrador creado el 31-dic** (draft+hidden, 8 fichas verificadas ese día, todas a precio de ficha / 0 %: Husky Jerk, Cannibal Shad Kit, J-Braid, GT Pro, Cardinal TLC, Avenger ABF, Oracle 2 7 ft #4, Max3 Silver MAX). Re-verificar precios/stock el 7-ene y publicar con `publish:post -- --apply` |
-| 14-ene | Guía | `nudos-de-pesca-esenciales` | nudo palomar, nudo para anzuelo | trenzado, fluorocarbono, anzuelos |
+| 14-ene | Guía | `nudos-de-pesca-esenciales` | nudo palomar, nudo para anzuelo | trenzado, fluorocarbono, anzuelos. **Borrador actualizado el 31-dic**: 3 fichas verificadas (Daiwa J-Braid Grand X8E 35,00 €, 49pcs anzuelos 13,47 €, nylon 0,5 mm 200 m 5,59 €); fuera Kairiki 8 (variantes 26-36 €) y Berkley (sin deal). Re-verificar precios y publicar el 14-ene |
 | 21-ene | Roundup | `chollos-pesca-semana-3-2027` | — | 5 fichas |
 | 28-ene | Roundup | `chollos-pesca-semana-4-2027` | — | 5 fichas |
 

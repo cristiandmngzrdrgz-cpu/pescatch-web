@@ -49,6 +49,18 @@ const nextConfig: NextConfig = {
         destination: '/deals/abu-garcia-max3-silver-max-carrete-de-baitcasting-perfil-bajo',
         permanent: true,
       },
+      {
+        // B000677JP6 es la talla 12 cm / 15 g (no 10 cm): slug corregido el 31-dic-2026.
+        source: '/deals/rapala-down-deep-husky-jerk-10-cm---seuelo-suspending',
+        destination: '/deals/rapala-down-deep-husky-jerk-12-cm---seuelo-suspending',
+        permanent: true,
+      },
+      {
+        // B001B2QIE8 es la talla 10 cm / 11 g con título largo de Amazon: título y slug limpios el 31-dic-2026.
+        source: '/deals/rapala---seuelo-de-pesca-down-deep-husky-jerk---material-de-pesca-resistente---s',
+        destination: '/deals/rapala-down-deep-husky-jerk-10-cm-11g---seuelo-suspending',
+        permanent: true,
+      },
     ]
   },
   async headers() {
