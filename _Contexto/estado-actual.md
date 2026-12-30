@@ -1,6 +1,6 @@
 ---
 tags: [vault/brain, vault/onboarding]
-fecha: 2026-12-27
+fecha: 2026-12-30
 ---
 
 # Estado actual del proyecto
@@ -9,7 +9,21 @@ fecha: 2026-12-27
 
 ---
 
-## Lo último que se hizo (27 Dic 2026)
+## Lo último que se hizo (30 Dic 2026)
+
+**Mantenimiento + backlog de candidatos liquidado (25 pending → 0) + 8 fichas nuevas publicadas:**
+- **Backup y limpieza**: `npm run backup-db` → `data/backups/pescatch-2026-12-30.db`; `npm run clean-expired` → 0 expirados. `purge-candidates.ts --apply` rechazó 6 candidatos (IDs 2429, 2430, 2437, 2441, 2443, 2446: knockoffs AE + duplicados internos) y dejó 25 pending locales (Turso ya tenía 0 pending).
+- **Revisión del backlog con verificación contra ficha** (`Invoke-WebRequest` con 3 s de delay + Playwright `?th=1&psc=1` cuando Amazon bloqueaba a ráfagas; precios/rating/reviews/stock/tachado):
+  - **8 aprobados** (todos Amazon, sin tachado real → `originalPrice = salePrice`, 0 %): Rapala Husky Jerk 12 cm GMN 14,90 € (4,6★/313), Mitchell GT Pro bolsa portacañas 170 cm 35,47 € (4,3★/423; había subido desde 28,99 €), Abu Garcia MAX STX baitcasting 110,04 € (4,6★/186), Okuma Avenger ABF-4000 baitfeeder 70,54 € (4,6★/154, quedaban 5 uds), Savage Gear Cannibal Shad Kit 24,99 € (4,6★/51; había subido desde 17,32 €), Shakespeare Oracle 2 caña de mosca 7 ft 6 in #4 88,19 € (4,6★/50; primera caña de mosca del catálogo), Daiwa J-Braid Grand X8E 300 m 0,22 mm 35,00 € (4,6★/39), Abu Garcia Cardinal Trolling Line Counter 20 LC 64,99 € (4,5★/27).
+  - **17 rechazados** (motivos): sin stock real (Rapala Shad Rap «Envío en 6 a 7 meses», Shakespeare Cedar Canyon Elite solo 1 ud de segunda mano); duplicados/variantes de deals ya publicados o en draft (Daiwa Crossfire LT ×2, Shimano Sienna RE, Mitchell Tanager Camo II combo, Mitchell Epic MX2, Mitchell Tanager caña barco, Rapala superficie 4 3/8", Savage Cannibal Shad Mix solapa con el kit, Rapala X-Rap Magnum 10, Rapala Lip Floating); nicho/ticket bajo (Shakespeare taburete, Abu Lure Kit); título vacío (Savage Gear); knockoff/genérico AE (Sougayilang caña telescópica, «SHIMANO TWINPOWERXD»).
+  - Scripts one-shot en `scripts/_archive/`: `review-pending-2026-12-30.ts` (actualiza precio/título/rating de aprobados + rechaza resto) y `patch-new-deals-2026-12-30.ts` (corrige la fila del Sheet del Husky Jerk y parchea rating/reviewCount + metas en local y Turso).
+- **Publicación**: `auto-approve-curated.ts --ids=2425,2427,2428,2436,2444,2445,2447,2453 --apply` → 8 filas al Sheet (original vacío, categorías canónicas: senuelos, accesorios, carretes, canas) → `npm run sync -- --no-enrich` → `npm run sync:prod -- --no-enrich` (8 creados en Turso) → rating/reviewCount parcheados en local + Turso → **8 fichas `published` en local y Turso y 200 en producción** con metas regeneradas.
+- **Incidencia del Sheet**: al escribir el título del Husky Jerk con em dash, la celda guardó `?` y el sync lo devolvió a local (`Rapala Husky Jerk 12 cm GMN ? jerkbait suspending`). Corregido en Sheet (fila 394), local, producto y Turso; metas regeneradas sin `?`. Además se regeneraron metas de 9 fichas publicadas que el sync dejó sin metas y se espejaron 67 por slug a Turso (`improve-deal-metas --resync --apply`), y se limpiaron 5 metas con `?`/mojibake de sesiones anteriores (Rapala Original, Mitchell MX Surf, Okuma 12+1BB, Sougayilang, Goture Tenkara). Resultado: **0 fichas publicadas sin metas o con `?` en local y Turso**.
+- **Estado DB**: 194 deals `published` en local y Turso (186 → 194); pending_candidates local 150 approved / 1745 rejected / 0 pending; Turso 193 approved / 518 rejected / 0 pending. El Husky Jerk convive con Rapala Down Deep Husky Jerk (modelos distintos). Posts sin cambios: 46 (solo `nudos-de-pesca-esenciales` en draft+hidden para el 14-ene).
+- **Verificación**: `npm test` 253/253 ✓, `npm run lint` 0 errores / 13 warnings (sin cambios en `src/`, build no ejecutado).
+- **Pendiente**: preparar el roundup de la semana 1 (7-ene; el calendario no publica 31-dic ni 1-ene) con las fichas nuevas verificadas hoy (re-verificar precios el día de publicar). Reactivar las tareas locales `PesCatch-Sync`/`PesCatch-RefreshPrices` solo si el usuario lo pide.
+
+## Sesión anterior (27 Dic 2026)
 
 **Roundup semana 52 publicado (con precios re-verificados el 27-dic):**
 - **Premisa caída**: el borrador del 20-dic afirmaba «los siete con descuento real (−10 % a −38 %)», pero al re-verificar el 27-dic contra ficha (Amazon con `Invoke-WebRequest` + Playwright; AliExpress con Playwright sobre `es.aliexpress.com/item/<PID>`) solo el **Shakespeare Salt conserva tachado claro: 24,83 € / 39,99 € (−38 %)**. El resto: Tanager Camuflaje 39,79 €/41,43 € (−4 %), Sougayilang AE 15,79 €/16,50 € (−4 %), Goture Tenkara AE 30,00 €/31,86 € (−6 %) y **Rapala Original (14,85 €), Okuma 12+1BB AE (37,99 €) y Mitchell MX Surf (89,99 €) a 0 %** (la ficha ya ni siquiera muestra tachado; el MX Surf había subido de 67,39 € a 89,99 €). Se comprobaron sustitutos ya publicados (Surfblaster III, Avocet Black, Combat III, Cardinal X combo): también han perdido el tachado, así que se mantuvo la lista de 7 y se reescribió el post declarando los descuentos reales (precedente: roundup semana 50 a 0 %).
