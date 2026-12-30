@@ -1,6 +1,6 @@
 ---
 tags: [vault/brain, vault/onboarding]
-fecha: 2026-12-21
+fecha: 2026-12-27
 ---
 
 # Estado actual del proyecto
@@ -9,7 +9,16 @@ fecha: 2026-12-21
 
 ---
 
-## Lo último que se hizo (21 Dic 2026)
+## Lo último que se hizo (27 Dic 2026)
+
+**Roundup semana 52 publicado (con precios re-verificados el 27-dic):**
+- **Premisa caída**: el borrador del 20-dic afirmaba «los siete con descuento real (−10 % a −38 %)», pero al re-verificar el 27-dic contra ficha (Amazon con `Invoke-WebRequest` + Playwright; AliExpress con Playwright sobre `es.aliexpress.com/item/<PID>`) solo el **Shakespeare Salt conserva tachado claro: 24,83 € / 39,99 € (−38 %)**. El resto: Tanager Camuflaje 39,79 €/41,43 € (−4 %), Sougayilang AE 15,79 €/16,50 € (−4 %), Goture Tenkara AE 30,00 €/31,86 € (−6 %) y **Rapala Original (14,85 €), Okuma 12+1BB AE (37,99 €) y Mitchell MX Surf (89,99 €) a 0 %** (la ficha ya ni siquiera muestra tachado; el MX Surf había subido de 67,39 € a 89,99 €). Se comprobaron sustitutos ya publicados (Surfblaster III, Avocet Black, Combat III, Cardinal X combo): también han perdido el tachado, así que se mantuvo la lista de 7 y se reescribió el post declarando los descuentos reales (precedente: roundup semana 50 a 0 %).
+- **Datos**: precios/descuento corregidos en local + Turso + Sheet (filas 355 Tanager, 372 Okuma, 373 Sougayilang, 375 Goture) con `scripts/_archive/fix-roundup-week52-2026-12-27.ts --apply` (incluye `price_history` del 27-dic y ratings AE: Goture 4,5★/115, Sougayilang 4,6★/244, Okuma 4,7★/232). **Metas de las 6 fichas afectadas regeneradas** con la plantilla de `improve-deal-metas.ts` en ambas DBs (seguían con el precio viejo en el `<title>`: MX Surf «67,39 €», Goture «28,14 €», Rapala con −18 % falso en Turso…); metaDescription ≤158.
+- **Post**: reescrito con `scripts/_archive/fix-roundup-week52-post-2026-12-27.ts --apply` — intro, tabla, las 7 secciones «uno a uno» (`PRODUCT_IMG`), presupuestos, FAQ (regalo de Reyes en vez de Nochebuena), `PRODUCTS_DATA`, excerpt/meta (140 chars) y `publishedAt` 2026-12-27. Publicado con `npm run publish:post -- chollos-pesca-semana-52-2026 -- --apply` (local + Turso, 46 posts publicados).
+- **Verificación en producción**: 200, FAQPage JSON-LD, 14 «Comprar ·», 0 marcadores, 0 precios viejos (`67,39`/`37,49`/`15,36`/«20 de diciembre» ausentes), los 7 `/deals/` enlazados y en 200 con el `<title>` ya al precio nuevo, slug en `/sitemap.xml` y en `/blog`. Backup `data/backups/pescatch-2026-12-27.db`, `clean-expired` 0. `npm test` 253/253 ✓, `npm run lint` 0 errores / 13 warnings (sin cambios en `src/`, build no ejecutado).
+- **Pendiente**: revisar los 16 `pending_candidates` locales (penúltima sesión: Rapala Husky Jerk, Abu Max3, Mitchell GT Pro…) y preparar el roundup semana 1 (7-ene). La guía `nudos-de-pesca-esenciales` sigue en draft para el 14-ene.
+
+## Sesión anterior (21 Dic 2026)
 
 **Guía de carretes de arrastre para embarcación y curricán:**
 - **Nueva guía**: `mejores-carretes-arrastre-embarcacion-currican-2026` publicada en local + Turso (45 posts publicados; 47 totales con 2 drafts). Contenido orientado a comisión alta con 6 multiplicadores verificados el 21-dic contra la ficha de Amazon con Playwright (`?th=1&psc=1`): Okuma Magda Pro Line Counter MA-15DX 83,32 € (4,2★/389), PENN Squall II Level Wind SQLII50LW 189,99 € (4,4★/343), PENN Senator 115L2 225,93 € (4,6★/360), PENN Fathom II Star Drag FTHII25NSD 239,99 € (4,5★/71), Shimano Torium SW TOR16HGA 258,41 € (4,6★/55) y PENN Squall SQL50VSW 321,81 € (4,6★/366). Los 6 sin tachado real → precio de ficha / 0 % (`originalPrice = salePrice`).
