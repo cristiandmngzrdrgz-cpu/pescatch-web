@@ -1,6 +1,6 @@
 ---
 tags: [vault/brain, vault/onboarding]
-fecha: 2026-12-30
+fecha: 2026-12-31
 ---
 
 # Estado actual del proyecto
@@ -9,7 +9,18 @@ fecha: 2026-12-30
 
 ---
 
-## Lo último que se hizo (30 Dic 2026)
+## Lo último que se hizo (31 Dic 2026)
+
+**Corrección de 2 fichas del lote del 30-dic + roundup semana 1 en borrador + limpieza de auditoría del blog:**
+- **Fichas corregidas tras revisar la ficha de Amazon** (`scripts/_archive/fix-week1-deals-2026-12-31.ts --apply`, Sheet + local + Turso + metas; 308 en `next.config.ts`):
+  - `B09H38HFDF` Shakespeare Oracle 2: la talla seleccionada es **7 ft | 4 wt**, no 7 ft 6 in → título `Shakespeare Oracle 2 — caña de mosca 7 ft #4` y slug `shakespeare-oracle-2-caa-de-mosca-7-ft-4` (antes `...-7-ft-6-in-4`).
+  - `B08X1TTCHC` Abu Garcia: la ficha es **Max3 Silver MAX** (modelo MAX4STX-L, variante Left-Handed), no «MAX STX» → título `Abu Garcia Max3 Silver MAX — carrete de baitcasting perfil bajo` y slug `abu-garcia-max3-silver-max-carrete-de-baitcasting-perfil-bajo` (antes `abu-garcia-max-stx-...`).
+  - Slugs viejos redirigidos con 308 en `next.config.ts`; `price_history` no se pierde (va por `dealId`). Productos conservan su `productId` interno.
+- **Auditoría del blog** (`npx tsx scripts/audit-blog-prices.ts --apply`): 167 ok / 99 manual / 2 price. Aplicados los 2 `price` en `PRODUCTS_DATA` y empujados a Turso con `publish-post --apply`: `chollos-pesca-semana-48-2026` (Rapala Deep Tail Dancer 15,95→16,01 €) y `mejores-carretes-surfcasting-2026` (Daiwa Joinus 5000 32,24→30,14 €). Quedan **99 avisos `manual`** (precio en prosa o delta >10 % tras el sync del 30-dic) pendientes de pase editorial.
+- **Roundup semana 1 en borrador local**: `chollos-pesca-semana-1-2027` («8 chollos de pesca para empezar 2027: semana 1 (4-10 ene 2027)», 13.378 chars, **draft + hidden=1**, `publishedAt` 2027-01-07T09:00) creado con `scripts/_archive/seed-roundup-week1-2027-2026-12-31.ts`. 8 fichas verificadas el 31-dic contra Amazon, **todas a precio de ficha / 0 % real** (ninguna con tachado): Husky Jerk 14,90 €, Cannibal Shad Kit 24,99 €, J-Braid 35,00 €, GT Pro 35,47 €, Cardinal TLC 20 LC 64,99 €, Avenger ABF-4000 70,54 € (quedaban 5 uds), Oracle 2 7 ft #4 88,19 € y Max3 Silver MAX 110,04 € (Left-Handed). 8 CTAs, 5 FAQ, metas 49/150, verificado con blog-renderer (0 marcadores, 0 `[object Object]`). **Solo en local**: se publica el 7-ene con `npm run publish:post -- chollos-pesca-semana-1-2027 -- --apply` tras re-verificar precios/stock (el texto está fechado 31-dic-2026).
+- **Verificación**: `npm test` 253/253 ✓, `npm run lint` 0 errores / 13 warnings, `npx tsc --noEmit` 0 errores, `npm run build` OK. Turso no tiene el borrador; local 47 posts (46 publicados + 1 draft), Turso 46 publicados; 194 deals published en ambas DBs.
+
+## Sesión anterior (30 Dic 2026)
 
 **Mantenimiento + backlog de candidatos liquidado (25 pending → 0) + 8 fichas nuevas publicadas:**
 - **Backup y limpieza**: `npm run backup-db` → `data/backups/pescatch-2026-12-30.db`; `npm run clean-expired` → 0 expirados. `purge-candidates.ts --apply` rechazó 6 candidatos (IDs 2429, 2430, 2437, 2441, 2443, 2446: knockoffs AE + duplicados internos) y dejó 25 pending locales (Turso ya tenía 0 pending).

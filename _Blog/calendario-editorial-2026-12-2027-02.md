@@ -18,7 +18,7 @@
 
 | Fecha | Tipo | Slug propuesto | Keyword principal | Enlaces internos |
 |---|---|---|---|---|
-| 7-ene | Roundup | `chollos-pesca-semana-1-2027` | chollos pesca | 5 fichas de la semana (candidatas verificadas el 30-dic: Husky Jerk, J-Braid, Oracle 2, MAX STX, Avenger ABF, GT Pro, Cannibal Kit, Cardinal TLC; re-verificar precios antes de publicar) |
+| 7-ene | Roundup | `chollos-pesca-semana-1-2027` | chollos pesca | **Borrador creado el 31-dic** (draft+hidden, 8 fichas verificadas ese día, todas a precio de ficha / 0 %: Husky Jerk, Cannibal Shad Kit, J-Braid, GT Pro, Cardinal TLC, Avenger ABF, Oracle 2 7 ft #4, Max3 Silver MAX). Re-verificar precios/stock el 7-ene y publicar con `publish:post -- --apply` |
 | 14-ene | Guía | `nudos-de-pesca-esenciales` | nudo palomar, nudo para anzuelo | trenzado, fluorocarbono, anzuelos |
 | 21-ene | Roundup | `chollos-pesca-semana-3-2027` | — | 5 fichas |
 | 28-ene | Roundup | `chollos-pesca-semana-4-2027` | — | 5 fichas |

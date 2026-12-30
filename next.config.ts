@@ -37,6 +37,18 @@ const nextConfig: NextConfig = {
         destination: '/deals/shakespeare-sigma-vadeador-de-pesca-con-botas',
         permanent: true,
       },
+      {
+        // La talla seleccionada en la ficha es 7 ft | 4 wt (no 7 ft 6 in): slug corregido el 31-dic-2026.
+        source: '/deals/shakespeare-oracle-2-caa-de-mosca-7-ft-6-in-4',
+        destination: '/deals/shakespeare-oracle-2-caa-de-mosca-7-ft-4',
+        permanent: true,
+      },
+      {
+        // La ficha de Amazon es Abu Garcia Max3 Silver MAX (MAX4STX-L), no "MAX STX": slug corregido el 31-dic-2026.
+        source: '/deals/abu-garcia-max-stx-carrete-de-baitcasting-perfil-bajo',
+        destination: '/deals/abu-garcia-max3-silver-max-carrete-de-baitcasting-perfil-bajo',
+        permanent: true,
+      },
     ]
   },
   async headers() {
